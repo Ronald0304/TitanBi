@@ -1,0 +1,410 @@
+/* =============================================================================
+   base.css — TITAN BI v2 · estilo «Royal Violet»
+   Fondo negro estrellado, borde violeta de un planeta y paneles de vidrio oscuro.
+   Tokens, tipografías, botones, formularios y semáforo compartidos por todas las páginas.
+   ============================================================================= */
+
+/* ---------- Tipografías (locales: el sistema funciona sin internet) ---------- */
+@font-face {
+  font-family: "Inter";
+  src: url("../medios/fuentes/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/librerias/fuentes/archivo/files/archivo-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/librerias/fuentes/plex-mono/files/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* ---------- Variables de diseño ---------- */
+:root {
+  /* ---- Colores de los gráficos (los lee js/comun/graficos.js → tema()) ---- */
+  --grafico-fuerte: #f7f7f8;                 /* etiquetas sobre barras y línea «Real» */
+  --grafico-suave: #8b8988;                  /* ejes, leyendas y líneas de plan */
+  --grafico-tenue: #6e6a73;                  /* nombres de ejes secundarios */
+  --grafico-texto: #8b8988;                  /* texto general de los gráficos */
+  --grafico-linea: rgba(247, 247, 248, .07); /* cuadrícula */
+  --grafico-fondo: #0c0913;                  /* borde entre porciones de tortas */
+  --grafico-gris: rgba(200, 182, 255, .22);  /* barras de plan / presupuesto */
+  --grafico-azul: rgba(123, 108, 255, .45);  /* barras secundarias */
+  --grafico-secundario: #7B6CFF;             /* segunda serie destacada */
+  --grafico-verde: #45b558;                  /* semáforo verde */
+  --grafico-amarillo: #f2b53a;               /* semáforo amarillo */
+  --grafico-rojo: #f03b2a;                   /* semáforo rojo */
+  --grafico-mapa: #1a1426;                   /* países del mapa mundial */
+  --grafico-mapa-borde: #3a2d55;
+  --grafico-tooltip-fondo: rgba(12, 9, 19, .96);
+  --grafico-tooltip-borde: rgba(147, 18, 255, .45);
+  --grafico-fuente: Inter, system-ui, sans-serif;
+  --grafico-paleta: #7B6CFF, #E040FB, #4DA3FF, #2EE6D6, #C8B6FF, #FF8A4C, #3DDC97, #F2B53A, #FF6B8B;
+
+  --negro: #000;
+  --fondo: #000;
+  --vidrio: rgba(14, 10, 22, 0.72);
+  --vidrio-2: rgba(22, 16, 34, 0.78);
+  --vidrio-solido: #0c0913;
+  --superficie: #120d1c;
+  --superficie-2: #191225;
+  --linea: rgba(247, 247, 248, 0.08);
+  --linea-fuerte: rgba(247, 247, 248, 0.16);
+  --linea-violeta: rgba(147, 18, 255, 0.38);
+  --violeta: #9312ff;
+  --violeta-claro: #b46bff;
+  --violeta-a: #a020ff;
+  --violeta-b: #7a1cf8;
+  --magenta: #e040fb;
+  --texto: #f7f7f8;
+  --texto-suave: #b5b2b8;
+  --texto-tenue: #8b8988;
+  --verde: #45b558;
+  --amarillo: #f2b53a;
+  --rojo: #f03b2a;
+  --acento: var(--violeta);         /* cada actor redefine su acento en el panel */
+  --radio: 14px;
+  --radio-sm: 9px;
+  --sombra: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+  --brillo-violeta: 0 0 0 1px rgba(160, 32, 255, .5), 0 8px 30px -6px rgba(147, 18, 255, .65);
+  --fuente: "Inter", system-ui, sans-serif;
+  --fuente-titular: "Archivo", "Inter", system-ui, sans-serif;
+  --fuente-cifras: "IBM Plex Mono", ui-monospace, monospace;
+  --curva: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: dark;
+}
+
+*{
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 400 15px/1.55 var(--fuente);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.cifra {
+  font-family: var(--fuente-cifras);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.oculto-accesible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--violeta-claro);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: rgba(147, 18, 255, .55);
+  color: #fff;
+}
+
+/* Texto con degradado violeta (como «Zapline» en el titular) */
+.degradado {
+  background: linear-gradient(100deg, #c58bff 0%, #9312ff 45%, #e040fb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Logotipo: rayo-veta violeta + palabra ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texto);
+}
+
+.logo img,
+.logo svg {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 10px rgba(147, 18, 255, .7));
+}
+
+.logo-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-texto b {
+  font: 700 17px/1 var(--fuente-titular);
+  letter-spacing: .02em;
+}
+
+.logo-texto small {
+  font: 500 11px/1 var(--fuente);
+  letter-spacing: .22em;
+  color: var(--texto-tenue);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* ---------- Botones (píldoras) ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: 500 14px/1 var(--fuente);
+  letter-spacing: .005em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .18s var(--curva), box-shadow .25s, background-color .2s, border-color .2s, color .2s, filter .2s;
+}
+
+.boton:hover {
+  transform: translateY(-1px);
+}
+
+.boton:active {
+  transform: translateY(1px) scale(.98);
+}
+
+.boton-violeta,
+.boton-oro {
+  background: linear-gradient(180deg, var(--violeta-a), var(--violeta-b));
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 24px -8px rgba(147, 18, 255, .8);
+}
+
+.boton-violeta:hover,
+.boton-oro:hover {
+  filter: brightness(1.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 1px rgba(196,120,255,.5), 0 10px 40px -6px rgba(147, 18, 255, 1);
+}
+
+.boton-oscuro,
+.boton-linea {
+  background: rgba(255,255,255,.06);
+  border-color: var(--linea-fuerte);
+  color: var(--texto);
+}
+
+.boton-oscuro:hover,
+.boton-linea:hover {
+  background: rgba(147,18,255,.14);
+  border-color: var(--linea-violeta);
+  box-shadow: 0 0 24px -6px rgba(147,18,255,.7);
+}
+
+.boton-acento {
+  background: var(--acento);
+  color: #0b0612;
+  font-weight: 600;
+}
+
+.boton-acento:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 0 26px -6px var(--acento);
+}
+
+.boton-chico {
+  height: 34px;
+  padding: 0 15px;
+  font-size: 13px;
+}
+
+.boton[disabled] {
+  opacity: .55;
+  pointer-events: none;
+}
+
+/* ---------- Formularios ---------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--texto-tenue);
+}
+
+.entrada {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radio-sm);
+  border: 1px solid var(--linea-fuerte);
+  background: rgba(255,255,255,.035);
+  color: var(--texto);
+  font-size: 14.5px;
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+
+.entrada:hover {
+  border-color: rgba(247,247,248,.24);
+}
+
+textarea.entrada {
+  height: auto;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+select.entrada {
+  cursor: pointer;
+}
+
+select.entrada option {
+  background: var(--superficie);
+}
+
+.entrada:focus {
+  outline: none;
+  border-color: var(--acento);
+  background: rgba(147,18,255,.06);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 25%, transparent);
+}
+
+/* ---------- Semáforo (siempre con texto además del color, RNF13) ---------- */
+.semaforo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.semaforo::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.semaforo-VERDE {
+  color: #6fd981;
+  background: rgba(69,181,88,.13);
+}
+
+.semaforo-AMARILLO {
+  color: var(--amarillo);
+  background: rgba(242,181,58,.12);
+}
+
+.semaforo-ROJO {
+  color: #ff6a5c;
+  background: rgba(240,59,42,.14);
+}
+
+.semaforo-SIN_DATO {
+  color: var(--texto-tenue);
+  background: rgba(255,255,255,.05);
+}
+
+/* ---------- Cielo: estrellas + borde del planeta (portada, acceso, panel) ---------- */
+.cielo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cielo canvas,
+.cielo video {
+  position: absolute;
+}
+
+.cielo .estrellas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cielo .rim-lienzo {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cielo .rim-video {
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity .8s ease;
+  object-fit: cover;
+}
+
+.cielo .rim-video.listo {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Todo elemento con el atributo «hidden» queda oculto aunque su clase diga otra cosa. */
+[hidden] {
+  display: none !important;
+}

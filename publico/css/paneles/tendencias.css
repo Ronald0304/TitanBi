@@ -1,0 +1,19 @@
+/* =============================================================================
+   tendencias.css — Estilos propios del panel «Tendencias internacionales»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/tendencias.html porque todas las reglas empiezan con
+   «.panel-tendencias» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* La señal «Alcista / Bajista» es texto: se muestra más chica que una cifra. */
+.panel-tendencias #valor-senal { 
+   font-size: 22px; 
+}
+
+/* Pestañas de minerales y etiqueta «Proyección» en la cabecera del gráfico. */
+.panel-tendencias .bloque-acciones { 
+   flex-wrap: wrap; 
+   justify-content: flex-end; 
+}

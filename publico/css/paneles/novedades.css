@@ -1,0 +1,22 @@
+/* =============================================================================
+   novedades.css — Estilos propios del panel «Novedades de las unidades»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/novedades.html porque todas las reglas empiezan con
+   «.panel-novedades» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* Columna derecha de cada novedad: categoría e indicador de lectura. */
+.panel-novedades .columna-derecha { 
+   display: flex; 
+   flex-direction: column; 
+   gap: 6px; 
+   align-items: flex-end; 
+}
+
+/* Las pestañas de categorías pueden ocupar dos filas. */
+.panel-novedades #pestanas-categoria { 
+   flex-wrap: wrap; 
+   justify-content: flex-end; 
+}

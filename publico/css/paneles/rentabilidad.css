@@ -1,0 +1,16 @@
+/* Panel de ranking de rentabilidad: conserva el lenguaje visual Titan BI. */
+.panel-rentabilidad #grafico-ranking {
+  height: 360px;
+}
+
+.panel-rentabilidad .etiqueta-ranking {
+  color: var(--texto-suave);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.panel-rentabilidad .nota-metodologica {
+  color: var(--texto-suave);
+  font-size: 12px;
+}

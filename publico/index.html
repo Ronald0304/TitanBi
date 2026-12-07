@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Titan BI · Inteligencia de negocios para Titan Global Mining</title>
+    <meta name="description" content="Titan BI: el sistema de inteligencia de negocios de Titan Global Mining. Producción, ventas, finanzas y pronósticos de 4 unidades mineras en un solo tablero.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/paginas/inicio.css">
+    <script>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("js-anima");
+      }
+      setTimeout(function () {
+        document.documentElement.classList.remove("js-anima");
+      }, 5000);
+    </script>
+  </head>
+
+  <body class="pagina-inicio">
+    <!-- =============================== HERO =============================== -->
+    <section class="hero" id="inicio" aria-labelledby="titular">
+      <div class="cielo" aria-hidden="true">
+        <canvas class="estrellas" id="estrellas-hero"></canvas>
+      </div>
+
+      <div class="escenario" id="escenario">
+        <!-- Borde violeta del planeta: lienzo de respaldo + video del brillo (screen) -->
+        <div class="rim" aria-hidden="true">
+          <canvas class="rim-lienzo" id="rim-hero"></canvas>
+          <video class="rim-video" id="rim-video" data-src="medios/zapline/planeta-violeta.mp4" muted loop playsinline preload="none"></video>
+        </div>
+
+        <!-- Navegación -->
+        <header class="nav" id="nav">
+          <a class="logo" href="#inicio" aria-label="Titan BI, inicio">
+            <img src="medios/imagenes/titan-marca.svg" alt="">
+            <span class="logo-texto"><b>Titan BI</b><small>Global Mining</small></span>
+          </a>
+
+          <nav class="nav-menu" id="nav-menu" aria-label="Secciones">
+            <a href="#inicio" class="activo">Inicio</a>
+            <a href="#tableros">Tableros</a>
+            <a href="#ventaja">Ventaja Titan BI</a>
+            <a href="#operaciones">Operaciones</a>
+            <a href="#faq">Preguntas</a>
+          </nav>
+
+          <a class="boton boton-violeta boton-chico nav-cta" href="acceso.html">Ingresar</a>
+
+          <button class="nav-boton" id="nav-boton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+            <span></span><span></span>
+          </button>
+        </header>
+
+        <!-- Titular -->
+        <div class="hero-texto">
+          <h1 class="titular" id="titular">
+            <span class="linea"><span class="degradado">Titan BI</span> Decide mejor,</span>
+            <span class="linea">más rápido, más seguro.</span>
+          </h1>
+          <p class="lede">El sistema de inteligencia de negocios de Titan Global Mining. Sin planillas, sin esperas: la producción de ayer de las cuatro unidades mineras llega al tablero de cada gerente, con su semáforo y su pronóstico.</p>
+          <div class="hero-acciones">
+            <a class="boton boton-violeta" href="acceso.html">Ingresar al sistema</a>
+            <a class="boton boton-oscuro" href="#tableros">Conocer más</a>
+          </div>
+        </div>
+
+        <!-- Tablero de muestra (datos reales agregados desde /api/publico/vitrina) -->
+        <div class="muestra" id="muestra" aria-label="Vista previa del tablero de Titan BI">
+          <img class="muestra-brillo" src="medios/zapline/brillo-panel.png" alt="" aria-hidden="true">
+
+          <aside class="muestra-lateral">
+            <div class="muestra-marca">
+              <img src="medios/imagenes/titan-marca.svg" alt="">
+              <b>Titan BI</b>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>
+              </svg>
+            </div>
+
+            <ul class="muestra-menu">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>
+                </svg>Buscar
+              </li>
+              <li class="activo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>
+                </svg>Tablero
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M14 4c3 0 6 2 7 4-3-1-6-1-9 1M14 4L4 20"/>
+                </svg>Producción
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>
+                </svg>Cerrar sesión
+              </li>
+            </ul>
+
+            <ul class="muestra-menu muestra-menu-2">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M3 20h18M5 20V9l7-5 7 5v11"/>
+                </svg>Unidades
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18"/>
+                </svg>Mercados
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/>
+                </svg>Ajustes
+              </li>
+            </ul>
+
+            <div class="muestra-pro">
+              <b>Titan BI <span class="degradado">IA</span></b>
+              <p><span data-v="modelos_publicados">16</span> modelos predictivos publicados, MAPE medio <span data-v="mape_medio">3,5</span> %.</p>
+              <a class="boton boton-violeta boton-chico" href="acceso.html">Ver modelos</a>
+            </div>
+          </aside>
+
+          <div class="muestra-cuerpo">
+            <div class="muestra-barra">
+              <span class="muestra-ruta">Tablero ejecutivo · Global</span>
+              <span class="muestra-iconos" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>
+                </svg>
+                <i class="punto" data-alertas></i>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M4 5h16v11H9l-5 4z"/>
+                </svg>
+              </span>
+              <span class="muestra-usuario">
+                <span class="avatar">GG</span>
+                <span><b>Gerencia General</b><small>La Paz · BO·PE·CL·CH·CN</small></span>
+              </span>
+            </div>
+
+            <div class="muestra-grilla">
+              <div class="tarjeta-m stat">
+                <small>Ingresos generados (últimos 12 meses)</small>
+                <div class="stat-fila">
+                  <b data-v="ingreso_12m">USD 2.081 M</b>
+                  <span class="var sube" data-var="ingreso">+1,7 %</span>
+                </div>
+              </div>
+
+              <div class="tarjeta-m stat">
+                <small>Contratos de venta (últimos 12 meses)</small>
+                <div class="stat-fila">
+                  <b data-v="contratos_12m">237</b>
+                  <span class="var sube" data-var="contratos">+5,3 %</span>
+                </div>
+              </div>
+
+              <div class="tarjeta-m grafico-m">
+                <div class="grafico-cabeza">
+                  <small>Dinámica diaria de producción</small>
+                  <span class="chip">Contenido fino · media 7 días</span>
+                </div>
+                <svg class="area" id="area-muestra" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true"></svg>
+              </div>
+
+              <div class="tarjeta-m calendario-m">
+                <div class="cal-cabeza">
+                  <b id="cal-mes">Noviembre 2026</b>
+                  <span class="chip">Mensual</span>
+                </div>
+                <small class="cal-rango" id="cal-rango">Inicio – Hoy</small>
+                <ul class="cal-filas">
+                  <li><span>Contratos totales</span><b data-v="contratos">717</b><em class="sube">+5,3 %</em></li>
+                  <li><span>Cumplimiento del plan</span><b data-v="cumplimiento">95,8 %</b><em data-v="cumpl-estado" class="sube">En meta</em></li>
+                  <li><span>Alertas abiertas</span><b data-v="alertas_abiertas">12</b><em class="baja">Revisar</em></li>
+                  <li class="conectadas"><span>Fuentes conectadas:</span><b>Banco Mundial · UN Comtrade</b></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- =============================== TABLEROS POR ACTOR =============================== -->
+      <section class="seccion" id="tableros" aria-labelledby="t-tableros">
+        <div class="seccion-cabeza">
+          <h2 id="t-tableros">Un tablero distinto <em>para cada gerente</em></h2>
+          <p>Trece usuarios, diez actores. Cada uno entra a su propio tablero, limitado a los países y unidades que le corresponden.</p>
+        </div>
+
+        <div class="actores">
+          <article class="actor" data-revelar>
+            <video data-src="medios/videos/cordillera-andes.mp4" poster="medios/videos/cordillera-andes.jpg" muted loop playsinline preload="none"></video>
+            <div class="actor-texto">
+              <h3>Alta Gerencia</h3>
+              <p>Tablero ejecutivo global, perfil por país, tendencias y simulador de escenarios.</p>
+            </div>
+          </article>
+
+          <article class="actor" data-revelar>
+            <video data-src="medios/videos/tajo-dron.mp4" poster="medios/videos/tajo-dron.jpg" muted loop playsinline preload="none"></video>
+            <div class="actor-texto">
+              <h3>Operaciones</h3>
+              <p>Producción real contra plan por país, unidad y área, con anomalías detectadas por IA.</p>
+            </div>
+          </article>
+
+          <article class="actor" data-revelar>
+            <video data-src="medios/videos/interior-mina.mp4" poster="medios/videos/interior-mina.jpg" muted loop playsinline preload="none"></video>
+            <div class="actor-texto">
+              <h3>Gerentes de unidad</h3>
+              <p>Su unidad, su parte diario y las novedades que comparten con la gerencia.</p>
+            </div>
+          </article>
+
+          <article class="actor" data-revelar>
+            <video data-src="medios/videos/buque-puerto.mp4" poster="medios/videos/buque-puerto.jpg" muted loop playsinline preload="none"></video>
+            <div class="actor-texto">
+              <h3>Comercial</h3>
+              <p>Ventas por mineral, cliente y destino; precio realizado contra el internacional.</p>
+            </div>
+          </article>
+
+          <article class="actor" data-revelar>
+            <video data-src="medios/videos/lingotes-estante.mp4" poster="medios/videos/lingotes-estante.jpg" muted loop playsinline preload="none"></video>
+            <div class="actor-texto">
+              <h3>Finanzas</h3>
+              <p>Cash cost, EBITDA y real contra presupuesto por unidad, con simulador.</p>
+            </div>
+          </article>
+
+          <article class="actor" data-revelar>
+            <video data-src="medios/videos/trabajadores-casco.mp4" poster="medios/videos/trabajadores-casco.jpg" muted loop playsinline preload="none"></video>
+            <div class="actor-texto">
+              <h3>Recursos humanos</h3>
+              <p>Dotación, seguridad, ausentismo y productividad, siempre agregados.</p>
+            </div>
+          </article>
+
+          <article class="actor" data-revelar>
+            <video data-src="medios/videos/ejecutivos.mp4" poster="medios/videos/ejecutivos.jpg" muted loop playsinline preload="none"></video>
+            <div class="actor-texto">
+              <h3>Marketing</h3>
+              <p>Campañas, ferias, embudo comercial, ROI y NPS de clientes.</p>
+            </div>
+          </article>
+
+          <article class="actor" data-revelar>
+            <video data-src="medios/videos/metal-fundido.mp4" poster="medios/videos/metal-fundido.jpg" muted loop playsinline preload="none"></video>
+            <div class="actor-texto">
+              <h3>Mercados e IA</h3>
+              <p>Precios internacionales, demanda y pronósticos con intervalo de confianza.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =============================== VENTAJA =============================== -->
+      <section class="seccion ventaja" id="ventaja" aria-labelledby="t-ventaja">
+        <div class="seccion-cabeza">
+          <h2 id="t-ventaja">De quince días <em>a un día</em></h2>
+          <p>Antes la gerencia esperaba planillas consolidadas a mano. Ahora el repositorio histórico y el data mart se actualizan solos.</p>
+        </div>
+
+        <div class="ventajas">
+          <article class="ventaja-tarjeta grande" data-revelar>
+            <video data-src="medios/videos/ingenieros-planos.mp4" poster="medios/videos/ingenieros-planos.jpg" muted loop playsinline preload="none"></video>
+            <div class="ventaja-texto">
+              <span class="cifra-v"><b data-contar="dias">1</b><small>día</small></span>
+              <h3>Datos del día anterior</h3>
+              <p>Cada mañana se cargan producción, ventas y precios. El tablero muestra la fecha de corte para que nadie decida con datos viejos.</p>
+            </div>
+          </article>
+
+          <article class="ventaja-tarjeta" data-revelar>
+            <span class="cifra-v"><b data-contar="modelos">16</b><small>modelos</small></span>
+            <h3>Pronósticos con margen de error</h3>
+            <p>Producción, precios y demanda proyectados con intervalos del 80 % y 95 %. Un modelo que no cumple su MAPE no se publica.</p>
+          </article>
+
+          <article class="ventaja-tarjeta" data-revelar>
+            <span class="cifra-v"><b data-contar="kpis">1</b><small>fórmula por KPI</small></span>
+            <h3>Un semáforo, una verdad</h3>
+            <p>Fórmula, meta y umbral únicos para toda la corporación. Verde, amarillo o rojo, siempre con texto.</p>
+          </article>
+
+          <article class="ventaja-tarjeta" data-revelar>
+            <span class="cifra-v"><b>2</b><small>pasos de acceso</small></span>
+            <h3>Acceso seguro por ámbito</h3>
+            <p>Contraseña más código de 6 dígitos. Cada gerente ve solo sus países y su unidad, y todo queda en auditoría.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- =============================== OPERACIONES =============================== -->
+      <section class="seccion" id="operaciones" aria-labelledby="t-operaciones">
+        <div class="seccion-cabeza">
+          <h2 id="t-operaciones">Cinco países, <em>un solo repositorio</em></h2>
+          <p>Cuatro unidades mineras y dos oficinas comerciales alimentan el mismo data mart.</p>
+        </div>
+
+        <div class="mosaico">
+          <article class="baldosa" data-revelar>
+            <video data-src="medios/videos/interior-mina.mp4" poster="medios/videos/interior-mina.jpg" muted loop playsinline preload="none"></video>
+            <div class="baldosa-texto">
+              <span class="codigo">UM-BO1 · Bolivia</span>
+              <h3>Cerro Rojo</h3>
+              <p>Mina subterránea · Zinc, plomo y plata</p>
+            </div>
+          </article>
+
+          <article class="baldosa" data-revelar>
+            <video data-src="medios/videos/excavadoras.mp4" poster="medios/videos/excavadoras.jpg" muted loop playsinline preload="none"></video>
+            <div class="baldosa-texto">
+              <span class="codigo">UM-BO2 · Bolivia</span>
+              <h3>Valle Alto</h3>
+              <p>Mina subterránea · Zinc, plomo y estaño</p>
+            </div>
+          </article>
+
+          <article class="baldosa" data-revelar>
+            <video data-src="medios/videos/camion-mina.mp4" poster="medios/videos/camion-mina.jpg" muted loop playsinline preload="none"></video>
+            <div class="baldosa-texto">
+              <span class="codigo">UM-PE1 · Perú</span>
+              <h3>Cumbre Andina</h3>
+              <p>Operación subterránea · Zinc, plomo y plata</p>
+            </div>
+          </article>
+
+          <article class="baldosa" data-revelar>
+            <video data-src="medios/videos/tajo-dron-2.mp4" poster="medios/videos/tajo-dron-2.jpg" muted loop playsinline preload="none"></video>
+            <div class="baldosa-texto">
+              <span class="codigo">UM-CL1 · Chile</span>
+              <h3>Sol de Atacama</h3>
+              <p>Rajo abierto · Cobre</p>
+            </div>
+          </article>
+
+          <article class="baldosa" data-revelar>
+            <video data-src="medios/videos/lingotes-fabricacion.mp4" poster="medios/videos/lingotes-fabricacion.jpg" muted loop playsinline preload="none"></video>
+            <div class="baldosa-texto">
+              <span class="codigo">OC-CH · Suiza</span>
+              <h3>Ginebra</h3>
+              <p>Oficina comercial · Trading de concentrados</p>
+            </div>
+          </article>
+
+          <article class="baldosa" data-revelar>
+            <video data-src="medios/videos/puerto-shanghai.mp4" poster="medios/videos/puerto-shanghai.jpg" muted loop playsinline preload="none"></video>
+            <div class="baldosa-texto">
+              <span class="codigo">OC-CN · China</span>
+              <h3>Shanghái</h3>
+              <p>Oficina comercial · Fundidoras de Asia</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="cifras" aria-label="Titan en cifras">
+          <div><b data-contar="paises">5</b><span>países con sede</span></div>
+          <div><b data-contar="unidades">4</b><span>unidades mineras</span></div>
+          <div><b><span data-contar="fino">540</span><small>kt</small></b><span>contenido fino en 12 meses</span></div>
+          <div><b data-contar="trabajadores">3.900</b><span>trabajadores</span></div>
+          <div><b data-contar="destinos">9</b><span>países de destino</span></div>
+        </div>
+      </section>
+
+      <!-- =============================== PREGUNTAS =============================== -->
+      <section class="seccion faq" id="faq" aria-labelledby="t-faq">
+        <div class="seccion-cabeza">
+          <h2 id="t-faq">Preguntas frecuentes</h2>
+        </div>
+
+        <div class="faq-lista">
+          <details open>
+            <summary>¿Qué datos usa Titan BI?</summary>
+            <p>Producción diaria por área (extracción y planta), plan de producción, ventas por contrato, registros financieros, indicadores de RRHH, campañas de marketing, precios internacionales del Banco Mundial e importaciones de UN Comtrade. Todo entra al repositorio histórico y se resume en el data mart dimensional.</p>
+          </details>
+
+          <details>
+            <summary>¿Quién puede ver qué?</summary>
+            <p>Cada usuario tiene un actor y un ámbito. La Alta Gerencia ve los cinco países; un gerente de unidad solo ve su unidad. El servidor aplica el filtro en cada consulta, no solo la pantalla.</p>
+          </details>
+
+          <details>
+            <summary>¿Cómo se calcula el semáforo?</summary>
+            <p>Cada KPI tiene una fórmula, una meta y un umbral de tolerancia definidos por el Analista BI. Verde: en meta; amarillo: dentro del umbral; rojo: fuera de rango. Cuando un KPI cae en rojo se genera una alerta para el responsable.</p>
+          </details>
+
+          <details>
+            <summary>¿Los pronósticos son confiables?</summary>
+            <p>Cada modelo se evalúa con su error porcentual medio (MAPE). Si supera el umbral se rechaza y no aparece en los tableros. Las proyecciones siempre se rotulan como «Proyección (IA)» y muestran sus bandas de confianza.</p>
+          </details>
+
+          <details>
+            <summary>¿Quienes son los Creadores de este Sistema?</summary>
+            <p>El sistema fue desarrollado por el grupo 15 de la asignatura INF-241 de la Universidad Mayor de San Andrés (UMSA).<br>
+              <br>
+              - Gutierrez Mamani Ronald Paul 
+              <br>
+              - Aruquipa Vargas Ana Gloria  
+              <br>
+              - Chambilla Ticona Josue Javier
+              <br>
+              - Copari Aruni Alessandro Jair
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- =============================== CTA FINAL =============================== -->
+      <section class="cta" aria-labelledby="t-cta">
+        <div class="cielo" aria-hidden="true">
+          <canvas class="estrellas" id="estrellas-cta"></canvas>
+          <canvas class="rim-lienzo" id="rim-cta"></canvas>
+        </div>
+
+        <div class="cta-contenido" data-revelar>
+          <h2 id="t-cta"><span class="degradado">Titan BI</span> decide con los datos de ayer.</h2>
+          <p>Ingrese con su cuenta corporativa y su código de verificación.</p>
+          <div class="hero-acciones">
+            <a class="boton boton-violeta" href="acceso.html">Iniciar sesión</a>
+            <a class="boton boton-oscuro" href="#faq">Preguntas frecuentes</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <a class="logo" href="#inicio">
+        <img src="medios/imagenes/titan-marca.svg" alt="">
+        <span class="logo-texto">
+          <b>Titan BI</b>
+        </span>
+      </a>
+      <span>Casa matriz: La Paz, Bolivia · proyectogrupo15@umsa.edu.bo</span>
+      <span>Proyecto académico INF-241 · Grupo 15 · UMSA 2026</span>
+    </footer>
+
+    <script src="/librerias/gsap/gsap.min.js"></script>
+    <script src="/librerias/gsap/ScrollTrigger.min.js"></script>
+    <script src="js/comun/cielo.js"></script>
+    <script src="js/paginas/inicio.js"></script>
+  </body>
+</html>

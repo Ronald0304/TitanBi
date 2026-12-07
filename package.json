@@ -1,0 +1,30 @@
+{
+  "name": "titan-bi",
+  "version": "1.0.0",
+  "description": "Sistema de Inteligencia de Negocios (BI) para Titan Global Mining – Proyecto Final INF 241, Grupo 15 (SQLite)",
+  "main": "servidor/servidor.js",
+  "private": true,
+  "scripts": {
+    "instalar-bd": "node base_datos/instalar_base_datos.js",
+    "iniciar": "node servidor/servidor.js",
+    "start": "node servidor/servidor.js",
+    "preparar-librerias": "node herramientas/copiar_librerias.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource/cinzel": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "echarts": "^5.6.0",
+    "express": "^4.22.3",
+    "gsap": "^3.15.1",
+    "jsonwebtoken": "^9.0.3",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

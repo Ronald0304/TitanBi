@@ -1,0 +1,12 @@
+/* =============================================================================
+   rrhh.css — Estilos propios del panel «Personal y seguridad»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/rrhh.html porque todas las reglas empiezan con
+   «.panel-rrhh» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* Sin estilos especiales: este panel usa solo las piezas comunes.
+   Si necesita cambiar el alto de un gráfico, hágalo aquí, por ejemplo:
+   .panel-rrhh #grafico-frecuencia { height: 340px; } */

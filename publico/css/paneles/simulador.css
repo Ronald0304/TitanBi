@@ -1,0 +1,27 @@
+/* =============================================================================
+   simulador.css — Estilos propios del panel «Simulador de escenarios»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/simulador.html porque todas las reglas empiezan con
+   «.panel-simulador» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* Formulario de una sola columna con los deslizadores uno debajo del otro. */
+.panel-simulador .formulario.una-columna {
+  grid-template-columns: 1fr;
+}
+
+.panel-simulador .pestanas.envueltas {
+  flex-wrap: wrap;
+}
+
+/* Los botones de escenarios rápidos no parten su texto. */
+.panel-simulador #escenarios-rapidos button {
+  white-space: nowrap;
+}
+
+/* Dentro de la columna derecha el bloque del gráfico ocupa todo el ancho. */
+.panel-simulador .columna-apilada > .bloque {
+  grid-column: auto;
+}

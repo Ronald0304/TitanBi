@@ -1,0 +1,264 @@
+<!doctype html>
+<!--
+  =============================================================================
+  PANEL: FINANZAS
+  -----------------------------------------------------------------------------
+  Costos, EBITDA y presupuesto: cascada de ingresos a EBITDA, cash cost por unidad, EBITDA de 24 meses, estructura de costos y variaciones.
+  Roles que lo ven: Gerente Financiero (CFO)
+
+  Archivos de este panel:
+    HTML (estructura) ... publico/paneles/finanzas.html   ← este archivo
+    CSS  (estilos)    ... publico/css/paneles/finanzas.css
+    JS   (datos)      ... publico/js/paneles/finanzas.js
+  La «cáscara» común (barra superior, columna lateral, cabecera y filtros)
+  la hace funcionar publico/js/marco/marco-panel.js.
+  =============================================================================
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Finanzas · Titan BI</title>
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/marco/estructura.css">
+    <link rel="stylesheet" href="/css/marco/componentes.css">
+    <link rel="stylesheet" href="/css/marco/utilidades.css">
+    <link rel="stylesheet" href="/css/marco/impresion.css">
+    <link rel="stylesheet" href="/css/marco/adaptable.css">
+    <link rel="stylesheet" href="/css/paneles/finanzas.css">
+  </head>
+
+  <body class="pagina-panel">
+    <!-- Pantalla de carga: se quita cuando el marco ya sabe quién es el usuario -->
+    <div class="carga-inicial" id="carga-inicial">
+      <img src="/medios/imagenes/titan-marca.svg" alt="">
+      <span>Cargando su tablero…</span>
+    </div>
+
+    <div class="aplicacion" id="aplicacion" hidden>
+      <!-- ======================= COLUMNA LATERAL: logo, usuario y menú ======================= -->
+      <aside class="lateral" id="lateral">
+        <a class="logo" href="/panel.html">
+          <img src="/medios/imagenes/titan-marca.svg" alt="">
+          <span class="logo-texto"><b>Titan BI</b><small>Global Mining</small></span>
+        </a>
+
+        <div class="ficha-usuario">
+          <span class="iniciales" id="iniciales"></span>
+          <div>
+            <b id="nombre-usuario"></b>
+            <small id="cargo-usuario"></small>
+          </div>
+        </div>
+
+        <p class="ambito" id="ambito-usuario"></p>
+
+        <!-- Menú: un enlace por cada panel del rol (lo arma marco-panel.js con js/comun/roles.js) -->
+        <nav class="menu" id="menu" aria-label="Paneles"></nav>
+
+        <div class="lateral-pie">
+          <div class="tarjeta-frescura">
+            <p class="frescura" id="frescura"></p>
+          </div>
+          <button class="boton-salir" id="salir" type="button"></button>
+        </div>
+      </aside>
+
+      <!-- ======================= ZONA PRINCIPAL ======================= -->
+      <div class="principal">
+        <!-- Cabecera con cielo estrellado, planeta violeta, video del rol y título del panel -->
+        <header class="cabecera-rol" id="cabecera-rol">
+          <div class="cielo" aria-hidden="true">
+            <canvas class="estrellas" id="estrellas-panel"></canvas>
+            <video id="video-rol" muted loop playsinline autoplay></video>
+            <canvas class="lienzo-planeta" id="planeta-panel"></canvas>
+          </div>
+
+          <div class="cabecera-rol-texto">
+            <p class="etiqueta-rol" id="etiqueta-rol"></p>
+            <h1 id="titulo-vista">Finanzas</h1>
+            <p class="saludo" id="saludo"></p>
+          </div>
+
+          <div class="cabecera-rol-acciones">
+            <button class="boton-icono" id="boton-menu" type="button" aria-label="Abrir menú"></button>
+            <a class="boton-icono campana" id="boton-alertas" href="/paneles/alertas.html" aria-label="Alertas"></a>
+            <button class="boton boton-oscuro boton-chico" id="exportar-excel" type="button">Excel</button>
+            <button class="boton boton-violeta boton-chico" id="exportar-pdf" type="button">PDF</button>
+            <button class="boton-icono boton-salir-cabecera" id="salir-cabecera" type="button" aria-label="Cerrar sesión" title="Cerrar sesión"></button>
+          </div>
+        </header>
+
+        <!-- Filtros (período, país, unidad, mineral): los dibuja marco-panel.js -->
+        <div class="barra-filtros" id="barra-filtros"></div>
+
+        <!-- =====================================================================
+             CONTENIDO DEL PANEL «Finanzas»
+             Cada elemento con id lo llena js/paneles/finanzas.js con los datos.
+             La rejilla tiene 12 columnas: «ancho-6» ocupa la mitad, «ancho-12» todo.
+             ===================================================================== -->
+        <main class="contenido panel-finanzas" id="contenido" tabindex="-1">
+          <div class="rejilla">
+            <!-- Tarjeta KPI: EBITDA del mes -->
+            <article class="kpi ancho-3 aparecer" id="kpi-ebitda">
+              <div class="kpi-titulo">
+                <span>EBITDA del mes</span>
+                <span data-kpi="semaforo"></span>
+              </div>
+              <div class="kpi-valor">
+                <span data-kpi="valor">—</span>
+                <small data-kpi="unidad"></small>
+              </div>
+              <div class="kpi-barra">
+                <span data-kpi="barra"></span>
+              </div>
+              <div class="kpi-pie">
+                <span data-kpi="detalle"></span>
+                <span data-kpi="extra"></span>
+              </div>
+            </article>
+
+            <!-- Tarjeta KPI: Margen EBITDA -->
+            <article class="kpi ancho-3 aparecer" id="kpi-margen">
+              <div class="kpi-titulo">
+                <span>Margen EBITDA</span>
+                <span data-kpi="semaforo"></span>
+              </div>
+              <div class="kpi-valor">
+                <span data-kpi="valor">—</span>
+                <small data-kpi="unidad"></small>
+              </div>
+              <div class="kpi-barra">
+                <span data-kpi="barra"></span>
+              </div>
+              <div class="kpi-pie">
+                <span data-kpi="detalle"></span>
+                <span data-kpi="extra"></span>
+              </div>
+            </article>
+
+            <!-- Tarjeta KPI: Cash cost -->
+            <article class="kpi ancho-3 aparecer" id="kpi-cash-cost">
+              <div class="kpi-titulo">
+                <span>Cash cost</span>
+                <span data-kpi="semaforo"></span>
+              </div>
+              <div class="kpi-valor">
+                <span data-kpi="valor">—</span>
+                <small data-kpi="unidad"></small>
+              </div>
+              <div class="kpi-barra">
+                <span data-kpi="barra"></span>
+              </div>
+              <div class="kpi-pie">
+                <span data-kpi="detalle"></span>
+                <span data-kpi="extra"></span>
+              </div>
+            </article>
+
+            <!-- Tarjeta KPI: Ingresos vs. presupuesto -->
+            <article class="kpi ancho-3 aparecer" id="kpi-ingresos">
+              <div class="kpi-titulo">
+                <span>Ingresos vs. presupuesto</span>
+                <span data-kpi="semaforo"></span>
+              </div>
+              <div class="kpi-valor">
+                <span data-kpi="valor">—</span>
+                <small data-kpi="unidad"></small>
+              </div>
+              <div class="kpi-barra">
+                <span data-kpi="barra"></span>
+              </div>
+              <div class="kpi-pie">
+                <span data-kpi="detalle"></span>
+                <span data-kpi="extra"></span>
+              </div>
+            </article>
+
+            <!-- ===== Bloque: De ingresos a EBITDA ===== -->
+            <section class="bloque ancho-7 aparecer bloque-cascada" id="bloque-cascada">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>De ingresos a EBITDA</h2>
+                  <p>Cascada de <span class="texto-mes">—</span>, millones de USD</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico" id="grafico-cascada"></div>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: Cash cost por unidad ===== -->
+            <section class="bloque ancho-5 aparecer bloque-cash-cost" id="bloque-cash-cost">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Cash cost por unidad</h2>
+                  <p>USD por tonelada tratada: real contra presupuesto</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico" id="grafico-cash-cost"></div>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: EBITDA real vs. presupuesto ===== -->
+            <section class="bloque ancho-7 aparecer bloque-ebitda" id="bloque-ebitda">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>EBITDA real vs. presupuesto</h2>
+                  <p>Últimos 24 meses, millones de USD</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico" id="grafico-ebitda"></div>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: Estructura de costos por unidad ===== -->
+            <section class="bloque ancho-5 aparecer bloque-costos" id="bloque-costos">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Estructura de costos por unidad</h2>
+                  <p><span class="texto-mes">—</span>, millones de USD</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico" id="grafico-costos"></div>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: Variación real vs. presupuesto por unidad ===== -->
+            <section class="bloque ancho-12 aparecer bloque-varianza" id="bloque-varianza">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Variación real vs. presupuesto por unidad</h2>
+                  <p>Montos convertidos a USD con el tipo de cambio promedio del mes (RN02)</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div id="tabla-varianza">
+                  <p class="vacio">Cargando…</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Aviso flotante (mensajes de «guardado», errores, etc.) -->
+    <div class="aviso-flotante" id="aviso-flotante" role="status" aria-live="polite"></div>
+
+    <script src="/librerias/echarts/echarts.min.js"></script>
+    <script src="/librerias/topojson/topojson-client.min.js"></script>
+    <script src="/js/comun/cielo.js"></script>
+    <script type="module" src="/js/paneles/finanzas.js"></script>
+  </body>
+</html>

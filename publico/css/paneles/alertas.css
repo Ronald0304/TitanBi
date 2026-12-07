@@ -1,0 +1,13 @@
+/* =============================================================================
+   alertas.css — Estilos propios del panel «Alertas»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/alertas.html porque todas las reglas empiezan con
+   «.panel-alertas» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* Los contadores de arriba muestran solo un número: se ven más grandes. */
+.panel-alertas .kpi-valor {
+  font-size: 44px;
+}

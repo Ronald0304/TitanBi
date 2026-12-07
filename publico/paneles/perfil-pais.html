@@ -1,0 +1,226 @@
+<!doctype html>
+<!--
+  =============================================================================
+  PANEL: PERFIL POR PAÍS
+  -----------------------------------------------------------------------------
+  Titan en cada país: unidades, trabajadores, producción, ventas, EBITDA y su proyección. Las oficinas comerciales muestran gastos y campañas.
+  Roles que lo ven: Alta Gerencia
+
+  Archivos de este panel:
+    HTML (estructura) ... publico/paneles/perfil-pais.html   ← este archivo
+    CSS  (estilos)    ... publico/css/paneles/perfil-pais.css
+    JS   (datos)      ... publico/js/paneles/perfil-pais.js
+  La «cáscara» común (barra superior, columna lateral, cabecera y filtros)
+  la hace funcionar publico/js/marco/marco-panel.js.
+  =============================================================================
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Perfil por país · Titan BI</title>
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/marco/estructura.css">
+    <link rel="stylesheet" href="/css/marco/componentes.css">
+    <link rel="stylesheet" href="/css/marco/utilidades.css">
+    <link rel="stylesheet" href="/css/marco/impresion.css">
+    <link rel="stylesheet" href="/css/marco/adaptable.css">
+    <link rel="stylesheet" href="/css/paneles/perfil-pais.css">
+  </head>
+
+  <body class="pagina-panel">
+    <!-- Pantalla de carga: se quita cuando el marco ya sabe quién es el usuario -->
+    <div class="carga-inicial" id="carga-inicial">
+      <img src="/medios/imagenes/titan-marca.svg" alt="">
+      <span>Cargando su tablero…</span>
+    </div>
+
+    <div class="aplicacion" id="aplicacion" hidden>
+      <!-- ======================= COLUMNA LATERAL: logo, usuario y menú ======================= -->
+      <aside class="lateral" id="lateral">
+        <a class="logo" href="/panel.html">
+          <img src="/medios/imagenes/titan-marca.svg" alt="">
+          <span class="logo-texto"><b>Titan BI</b><small>Global Mining</small></span>
+        </a>
+
+        <div class="ficha-usuario">
+          <span class="iniciales" id="iniciales"></span>
+          <div>
+            <b id="nombre-usuario"></b>
+            <small id="cargo-usuario"></small>
+          </div>
+        </div>
+
+        <p class="ambito" id="ambito-usuario"></p>
+
+        <!-- Menú: un enlace por cada panel del rol (lo arma marco-panel.js con js/comun/roles.js) -->
+        <nav class="menu" id="menu" aria-label="Paneles"></nav>
+
+        <div class="lateral-pie">
+          <div class="tarjeta-frescura">
+            <p class="frescura" id="frescura"></p>
+          </div>
+          <button class="boton-salir" id="salir" type="button"></button>
+        </div>
+      </aside>
+
+      <!-- ======================= ZONA PRINCIPAL ======================= -->
+      <div class="principal">
+        <!-- Cabecera con cielo estrellado, planeta violeta, video del rol y título del panel -->
+        <header class="cabecera-rol" id="cabecera-rol">
+          <div class="cielo" aria-hidden="true">
+            <canvas class="estrellas" id="estrellas-panel"></canvas>
+            <video id="video-rol" muted loop playsinline autoplay></video>
+            <canvas class="lienzo-planeta" id="planeta-panel"></canvas>
+          </div>
+
+          <div class="cabecera-rol-texto">
+            <p class="etiqueta-rol" id="etiqueta-rol"></p>
+            <h1 id="titulo-vista">Perfil por país</h1>
+            <p class="saludo" id="saludo"></p>
+          </div>
+
+          <div class="cabecera-rol-acciones">
+            <button class="boton-icono" id="boton-menu" type="button" aria-label="Abrir menú"></button>
+            <a class="boton-icono campana" id="boton-alertas" href="/paneles/alertas.html" aria-label="Alertas"></a>
+            <button class="boton boton-oscuro boton-chico" id="exportar-excel" type="button">Excel</button>
+            <button class="boton boton-violeta boton-chico" id="exportar-pdf" type="button">PDF</button>
+            <button class="boton-icono boton-salir-cabecera" id="salir-cabecera" type="button" aria-label="Cerrar sesión" title="Cerrar sesión"></button>
+          </div>
+        </header>
+
+        <!-- Filtros (período, país, unidad, mineral): los dibuja marco-panel.js -->
+        <div class="barra-filtros" id="barra-filtros"></div>
+
+        <!-- =====================================================================
+             CONTENIDO DEL PANEL «Perfil por país»
+             Cada elemento con id lo llena js/paneles/perfil-pais.js con los datos.
+             La rejilla tiene 12 columnas: «ancho-6» ocupa la mitad, «ancho-12» todo.
+             ===================================================================== -->
+        <main class="contenido panel-perfil-pais" id="contenido" tabindex="-1">
+          <div class="rejilla">
+            <!-- Pestañas de países (las crea el JS con los países del ámbito del usuario) -->
+            <div class="ancho-12 aparecer fila-extremos">
+              <div class="pestanas" id="pestanas-pais"></div>
+            </div>
+
+            <!-- ===== Encabezado del país con video de fondo ===== -->
+            <div class="encabezado-detalle con-video ancho-12 aparecer" id="encabezado-pais">
+              <video class="video-fondo" id="video-pais" muted autoplay loop playsinline></video>
+              <div class="sobre-video">
+                <h2 id="titulo-pais">—</h2>
+                <p id="detalle-pais"></p>
+              </div>
+              <!-- Cifras rápidas: trabajadores, fino, ventas y EBITDA (o gasto si es oficina) -->
+              <div class="datos-rapidos sobre-video" id="cifras-pais"></div>
+            </div>
+
+            <!-- ===== Bloque: Unidades en el país ===== -->
+            <section class="bloque ancho-5 aparecer bloque-unidades" id="bloque-unidades">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Unidades en el país</h2>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div id="tabla-unidades">
+                  <p class="vacio">Cargando…</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- ↓↓↓ Bloques que solo se ven en países PRODUCTORES (Bolivia, Perú, Chile) ↓↓↓ -->
+
+            <!-- ===== Bloque: Proyección a 12 meses ===== -->
+            <section data-tipo="productor" class="bloque ancho-7 aparecer bloque-proyeccion" id="bloque-proyeccion">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Proyección a 12 meses</h2>
+                  <p>Producción pronosticada por la IA; ingresos y EBITDA estimados con la relación de los últimos 12 meses</p>
+                </div>
+                <div class="bloque-acciones">
+                  <span class="etiqueta-proyeccion">Proyección</span>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico" id="grafico-proyeccion"></div>
+                <p class="ficha-modelo" id="ficha-modelo"></p>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: Historia: producción, ventas y EBITDA ===== -->
+            <section data-tipo="productor" class="bloque ancho-8 aparecer bloque-historia" id="bloque-historia">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Historia: producción, ventas y EBITDA</h2>
+                  <p>Últimos 24 meses</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico" id="grafico-historia"></div>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: Destinos de las ventas del país ===== -->
+            <section data-tipo="productor" class="bloque ancho-4 aparecer bloque-destinos" id="bloque-destinos">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Destinos de las ventas del país</h2>
+                  <p>Últimos 12 meses</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico" id="grafico-destinos"></div>
+              </div>
+            </section>
+
+            <!-- ↓↓↓ Bloques que solo se ven en OFICINAS COMERCIALES (Suiza, China) ↓↓↓ -->
+
+            <!-- ===== Bloque: Gasto administrativo de la oficina ===== -->
+            <section data-tipo="oficina" hidden class="bloque ancho-7 aparecer bloque-gasto" id="bloque-gasto">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Gasto administrativo de la oficina</h2>
+                  <p>Últimos 12 meses (USD)</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico" id="grafico-gasto"></div>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: Campañas gestionadas desde esta oficina ===== -->
+            <section data-tipo="oficina" hidden class="bloque ancho-12 aparecer bloque-campanias" id="bloque-campanias">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Campañas gestionadas desde esta oficina</h2>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div id="tabla-campanias">
+                  <p class="vacio">Cargando…</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Aviso flotante (mensajes de «guardado», errores, etc.) -->
+    <div class="aviso-flotante" id="aviso-flotante" role="status" aria-live="polite"></div>
+
+    <script src="/librerias/echarts/echarts.min.js"></script>
+    <script src="/librerias/topojson/topojson-client.min.js"></script>
+    <script src="/js/comun/cielo.js"></script>
+    <script type="module" src="/js/paneles/perfil-pais.js"></script>
+  </body>
+</html>

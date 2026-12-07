@@ -1,0 +1,18 @@
+/* =============================================================================
+   unidad.css — Estilos propios del panel «Mi unidad»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/unidad.html porque todas las reglas empiezan con
+   «.panel-unidad» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* El selector de unidad del encabezado no debe estirarse demasiado. */
+.panel-unidad #selector-unidad { 
+   min-width: 220px; 
+}
+
+/* Los tres velocímetros (mina, planta, laboratorio) comparten el mismo gráfico. */
+.panel-unidad #grafico-areas { 
+   height: 260px; 
+}

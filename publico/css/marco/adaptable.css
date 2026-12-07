@@ -1,0 +1,139 @@
+/* =============================================================================
+   adaptable.css — Ajustes para tabletas y celulares.
+   (Titan BI versión 2, estilo «Royal Violet»)
+   ============================================================================= */
+
+/* ------------------------------ Adaptable ------------------------------ */
+@media (max-width: 1200px) {
+  .ancho-3 {
+    grid-column: span 6;
+  }
+
+  .ancho-4,
+  .ancho-5,
+  .ancho-7,
+  .ancho-8 {
+    grid-column: span 12;
+  }
+
+  .ancho-6 {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 900px) {
+  .aplicacion {
+    grid-template-columns: 1fr;
+  }
+
+  .lateral {
+    position: fixed;
+    z-index: 60;
+    left: 0;
+    top: 0;
+    width: 284px;
+    transform: translateX(-100%);
+    transition: transform .32s var(--curva);
+    box-shadow: 30px 0 80px -20px rgba(0,0,0,.9);
+    background: #07050c;
+  }
+
+  .lateral.abierta {
+    transform: none;
+  }
+
+  #boton-menu {
+    display: grid;
+  }
+
+  .cabecera-rol {
+    padding: 18px 16px 16px;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    min-height: 0;
+    gap: 18px;
+  }
+
+  .cabecera-rol .lienzo-planeta {
+    width: 140%;
+    right: -20%;
+  }
+
+  .cabecera-rol-acciones {
+    justify-content: flex-end;
+  }
+
+  #boton-menu {
+    margin-right: auto;
+  }
+
+  .barra-filtros,
+  .contenido {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .barra-filtros {
+    position: static;
+  }
+
+  .barra-filtros .campo {
+    min-width: calc(50% - 6px);
+    flex: 1;
+  }
+
+  .barra-filtros .nota {
+    margin-left: 0;
+  }
+
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .ancho-3 {
+    grid-column: span 12;
+  }
+
+  .barra-filtros .campo {
+    min-width: 100%;
+  }
+
+  .cabecera-rol-acciones {
+    flex-wrap: wrap;
+  }
+
+  .cabecera-rol h1 {
+    font-size: 30px;
+  }
+
+  .bloque-cabeza {
+    flex-direction: column;
+  }
+
+  .pestanas {
+    flex-wrap: wrap;
+    border-radius: 14px;
+  }
+
+  .grafico {
+    height: 260px;
+  }
+
+  .grafico.alto {
+    height: 300px;
+  }
+
+  .encabezado-detalle h2 {
+    font-size: 21px;
+  }
+
+  .datos-rapidos {
+    gap: 16px;
+  }
+
+  .kpi-valor {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,26 @@
+/* =============================================================================
+   plan.css — Estilos propios del panel «Plan de producción»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/plan.html porque todas las reglas empiezan con
+   «.panel-plan» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* Cajas numéricas dentro de la tabla del plan (una por mes abierto). */
+.panel-plan .celda-plan {
+  width: 92px;
+  height: 32px;
+  padding: 0 8px;
+  text-align: right;
+}
+
+/* Al guardar, el borde de la caja se pone verde. */
+.panel-plan .celda-plan.guardada {
+  border-color: var(--verde);
+}
+
+/* Meses cerrados (RN05): texto gris, no editable. */
+.panel-plan .celda-cerrada {
+  color: var(--texto-tenue);
+}

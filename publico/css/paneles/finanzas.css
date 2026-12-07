@@ -1,0 +1,13 @@
+/* =============================================================================
+   finanzas.css — Estilos propios del panel «Finanzas»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/finanzas.html porque todas las reglas empiezan con
+   «.panel-finanzas» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* La cascada tiene 7 barras con etiquetas: un poco más de alto. */
+.panel-finanzas #grafico-cascada { 
+   height: 320px; 
+}

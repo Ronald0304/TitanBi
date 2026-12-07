@@ -1,0 +1,254 @@
+<!doctype html>
+<!--
+  =============================================================================
+  PANEL: MERCADOS
+  -----------------------------------------------------------------------------
+  Precios internacionales, índice base 100, participación en los mercados de destino, demanda proyectada por la IA e indicadores macroeconómicos.
+  Roles que lo ven: Analista de Mercados · Gerente Comercial
+
+  Archivos de este panel:
+    HTML (estructura) ... publico/paneles/mercados.html   ← este archivo
+    CSS  (estilos)    ... publico/css/paneles/mercados.css
+    JS   (datos)      ... publico/js/paneles/mercados.js
+  La «cáscara» común (barra superior, columna lateral, cabecera y filtros)
+  la hace funcionar publico/js/marco/marco-panel.js.
+  =============================================================================
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Mercados · Titan BI</title>
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/marco/estructura.css">
+    <link rel="stylesheet" href="/css/marco/componentes.css">
+    <link rel="stylesheet" href="/css/marco/utilidades.css">
+    <link rel="stylesheet" href="/css/marco/impresion.css">
+    <link rel="stylesheet" href="/css/marco/adaptable.css">
+    <link rel="stylesheet" href="/css/paneles/mercados.css">
+  </head>
+
+  <body class="pagina-panel">
+    <!-- Pantalla de carga: se quita cuando el marco ya sabe quién es el usuario -->
+    <div class="carga-inicial" id="carga-inicial">
+      <img src="/medios/imagenes/titan-marca.svg" alt="">
+      <span>Cargando su tablero…</span>
+    </div>
+
+    <div class="aplicacion" id="aplicacion" hidden>
+      <!-- ======================= COLUMNA LATERAL: logo, usuario y menú ======================= -->
+      <aside class="lateral" id="lateral">
+        <a class="logo" href="/panel.html">
+          <img src="/medios/imagenes/titan-marca.svg" alt="">
+          <span class="logo-texto"><b>Titan BI</b><small>Global Mining</small></span>
+        </a>
+
+        <div class="ficha-usuario">
+          <span class="iniciales" id="iniciales"></span>
+          <div>
+            <b id="nombre-usuario"></b>
+            <small id="cargo-usuario"></small>
+          </div>
+        </div>
+
+        <p class="ambito" id="ambito-usuario"></p>
+
+        <!-- Menú: un enlace por cada panel del rol (lo arma marco-panel.js con js/comun/roles.js) -->
+        <nav class="menu" id="menu" aria-label="Paneles"></nav>
+
+        <div class="lateral-pie">
+          <div class="tarjeta-frescura">
+            <p class="frescura" id="frescura"></p>
+          </div>
+          <button class="boton-salir" id="salir" type="button"></button>
+        </div>
+      </aside>
+
+      <!-- ======================= ZONA PRINCIPAL ======================= -->
+      <div class="principal">
+        <!-- Cabecera con cielo estrellado, planeta violeta, video del rol y título del panel -->
+        <header class="cabecera-rol" id="cabecera-rol">
+          <div class="cielo" aria-hidden="true">
+            <canvas class="estrellas" id="estrellas-panel"></canvas>
+            <video id="video-rol" muted loop playsinline autoplay></video>
+            <canvas class="lienzo-planeta" id="planeta-panel"></canvas>
+          </div>
+
+          <div class="cabecera-rol-texto">
+            <p class="etiqueta-rol" id="etiqueta-rol"></p>
+            <h1 id="titulo-vista">Mercados</h1>
+            <p class="saludo" id="saludo"></p>
+          </div>
+
+          <div class="cabecera-rol-acciones">
+            <button class="boton-icono" id="boton-menu" type="button" aria-label="Abrir menú"></button>
+            <a class="boton-icono campana" id="boton-alertas" href="/paneles/alertas.html" aria-label="Alertas"></a>
+            <button class="boton boton-oscuro boton-chico" id="exportar-excel" type="button">Excel</button>
+            <button class="boton boton-violeta boton-chico" id="exportar-pdf" type="button">PDF</button>
+            <button class="boton-icono boton-salir-cabecera" id="salir-cabecera" type="button" aria-label="Cerrar sesión" title="Cerrar sesión"></button>
+          </div>
+        </header>
+
+        <!-- Filtros (período, país, unidad, mineral): los dibuja marco-panel.js -->
+        <div class="barra-filtros" id="barra-filtros"></div>
+
+        <!-- =====================================================================
+             CONTENIDO DEL PANEL «Mercados»
+             Cada elemento con id lo llena js/paneles/mercados.js con los datos.
+             La rejilla tiene 12 columnas: «ancho-6» ocupa la mitad, «ancho-12» todo.
+             ===================================================================== -->
+        <main class="contenido panel-mercados" id="contenido" tabindex="-1">
+          <div class="rejilla">
+            <!-- Tarjeta KPI: Cobre (Banco Mundial) -->
+            <article class="kpi ancho-3 aparecer" id="kpi-cobre">
+              <div class="kpi-titulo">
+                <span>Cobre (Banco Mundial)</span>
+                <span data-kpi="semaforo"></span>
+              </div>
+              <div class="kpi-valor">
+                <span data-kpi="valor">—</span>
+                <small data-kpi="unidad"></small>
+              </div>
+              <div class="kpi-barra">
+                <span data-kpi="barra"></span>
+              </div>
+              <div class="kpi-pie">
+                <span data-kpi="detalle"></span>
+                <span data-kpi="extra"></span>
+              </div>
+            </article>
+
+            <!-- Tarjeta KPI: Zinc (Banco Mundial) -->
+            <article class="kpi ancho-3 aparecer" id="kpi-zinc">
+              <div class="kpi-titulo">
+                <span>Zinc (Banco Mundial)</span>
+                <span data-kpi="semaforo"></span>
+              </div>
+              <div class="kpi-valor">
+                <span data-kpi="valor">—</span>
+                <small data-kpi="unidad"></small>
+              </div>
+              <div class="kpi-barra">
+                <span data-kpi="barra"></span>
+              </div>
+              <div class="kpi-pie">
+                <span data-kpi="detalle"></span>
+                <span data-kpi="extra"></span>
+              </div>
+            </article>
+
+            <!-- Tarjeta KPI: Plata (Banco Mundial) -->
+            <article class="kpi ancho-3 aparecer" id="kpi-plata">
+              <div class="kpi-titulo">
+                <span>Plata (Banco Mundial)</span>
+                <span data-kpi="semaforo"></span>
+              </div>
+              <div class="kpi-valor">
+                <span data-kpi="valor">—</span>
+                <small data-kpi="unidad"></small>
+              </div>
+              <div class="kpi-barra">
+                <span data-kpi="barra"></span>
+              </div>
+              <div class="kpi-pie">
+                <span data-kpi="detalle"></span>
+                <span data-kpi="extra"></span>
+              </div>
+            </article>
+
+            <!-- Tarjeta KPI: Estaño (Banco Mundial) -->
+            <article class="kpi ancho-3 aparecer" id="kpi-estano">
+              <div class="kpi-titulo">
+                <span>Estaño (Banco Mundial)</span>
+                <span data-kpi="semaforo"></span>
+              </div>
+              <div class="kpi-valor">
+                <span data-kpi="valor">—</span>
+                <small data-kpi="unidad"></small>
+              </div>
+              <div class="kpi-barra">
+                <span data-kpi="barra"></span>
+              </div>
+              <div class="kpi-pie">
+                <span data-kpi="detalle"></span>
+                <span data-kpi="extra"></span>
+              </div>
+            </article>
+
+            <!-- ===== Bloque: Índice de precios internacionales ===== -->
+            <section class="bloque ancho-7 aparecer bloque-indice" id="bloque-indice">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Índice de precios internacionales</h2>
+                  <p>Base 100 = primer mes de la serie (36 meses)</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico" id="grafico-indice"></div>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: Participación en los mercados de destino ===== -->
+            <section class="bloque ancho-5 aparecer bloque-participacion" id="bloque-participacion">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Participación en los mercados de destino</h2>
+                  <p>Importaciones del país vs. ventas de Titan (t, <span id="texto-anio">—</span>)</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico" id="grafico-participacion"></div>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: Demanda proyectada ===== -->
+            <section class="bloque ancho-7 aparecer bloque-demanda" id="bloque-demanda">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Demanda proyectada</h2>
+                  <p>Contenido fino vendido por mineral · regresión de series de tiempo</p>
+                </div>
+                <div class="bloque-acciones">
+                  <div class="pestanas" id="pestanas-demanda"></div>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico bajo" id="grafico-demanda"></div>
+                <p class="ficha-modelo" id="ficha-modelo"></p>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: Indicadores macroeconómicos ===== -->
+            <section class="bloque ancho-5 aparecer bloque-macro" id="bloque-macro">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Indicadores macroeconómicos</h2>
+                  <p>Banco Mundial · <span id="texto-anio-macro">—</span></p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div id="tabla-macro">
+                  <p class="vacio">Cargando…</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Aviso flotante (mensajes de «guardado», errores, etc.) -->
+    <div class="aviso-flotante" id="aviso-flotante" role="status" aria-live="polite"></div>
+
+    <script src="/librerias/echarts/echarts.min.js"></script>
+    <script src="/librerias/topojson/topojson-client.min.js"></script>
+    <script src="/js/comun/cielo.js"></script>
+    <script type="module" src="/js/paneles/mercados.js"></script>
+  </body>
+</html>

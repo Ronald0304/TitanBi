@@ -1,0 +1,16 @@
+/* =============================================================================
+   auditoria.css — Estilos propios del panel «Auditoría»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/auditoria.html porque todas las reglas empiezan con
+   «.panel-auditoria» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* Buscador en la cabecera del bloque. */
+.panel-auditoria .buscador { 
+   display: flex; gap: 8px; 
+}
+.panel-auditoria .buscador .entrada { 
+   height: 34px; 
+}

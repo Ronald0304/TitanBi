@@ -1,0 +1,15 @@
+/* =============================================================================
+   kpis.css — Estilos propios del panel «KPIs y metas»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/kpis.html porque todas las reglas empiezan con
+   «.panel-kpis» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* La fórmula del KPI se muestra debajo de su nombre, en letra chica. */
+.panel-kpis .tabla td small { 
+   display: inline-block; 
+   margin-top: 2px; 
+   max-width: 46ch; 
+}

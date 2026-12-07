@@ -1,0 +1,13 @@
+/* =============================================================================
+   modelos.css — Estilos propios del panel «Modelos predictivos (IA)»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/modelos.html porque todas las reglas empiezan con
+   «.panel-modelos» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* Texto «10 % / 15 %» más chico que una cifra normal. */
+.panel-modelos .kpi-valor.chico { 
+   font-size: 20px; 
+}

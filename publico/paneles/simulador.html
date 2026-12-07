@@ -1,0 +1,236 @@
+<!doctype html>
+<!--
+  =============================================================================
+  PANEL: SIMULADOR DE ESCENARIOS
+  -----------------------------------------------------------------------------
+  Impacto en ingresos y EBITDA anuales de variar precio, tipo de cambio, producción y costos sobre la base de los últimos 12 meses.
+  Roles que lo ven: Alta Gerencia · Gerente Financiero
+
+  Archivos de este panel:
+    HTML (estructura) ... publico/paneles/simulador.html   ← este archivo
+    CSS  (estilos)    ... publico/css/paneles/simulador.css
+    JS   (datos)      ... publico/js/paneles/simulador.js
+  La «cáscara» común (barra superior, columna lateral, cabecera y filtros)
+  la hace funcionar publico/js/marco/marco-panel.js.
+  =============================================================================
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Simulador de escenarios · Titan BI</title>
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/marco/estructura.css">
+    <link rel="stylesheet" href="/css/marco/componentes.css">
+    <link rel="stylesheet" href="/css/marco/utilidades.css">
+    <link rel="stylesheet" href="/css/marco/impresion.css">
+    <link rel="stylesheet" href="/css/marco/adaptable.css">
+    <link rel="stylesheet" href="/css/paneles/simulador.css">
+  </head>
+
+  <body class="pagina-panel">
+    <!-- Pantalla de carga: se quita cuando el marco ya sabe quién es el usuario -->
+    <div class="carga-inicial" id="carga-inicial">
+      <img src="/medios/imagenes/titan-marca.svg" alt="">
+      <span>Cargando su tablero…</span>
+    </div>
+
+    <div class="aplicacion" id="aplicacion" hidden>
+      <!-- ======================= COLUMNA LATERAL: logo, usuario y menú ======================= -->
+      <aside class="lateral" id="lateral">
+        <a class="logo" href="/panel.html">
+          <img src="/medios/imagenes/titan-marca.svg" alt="">
+          <span class="logo-texto"><b>Titan BI</b><small>Global Mining</small></span>
+        </a>
+
+        <div class="ficha-usuario">
+          <span class="iniciales" id="iniciales"></span>
+          <div>
+            <b id="nombre-usuario"></b>
+            <small id="cargo-usuario"></small>
+          </div>
+        </div>
+
+        <p class="ambito" id="ambito-usuario"></p>
+
+        <!-- Menú: un enlace por cada panel del rol (lo arma marco-panel.js con js/comun/roles.js) -->
+        <nav class="menu" id="menu" aria-label="Paneles"></nav>
+
+        <div class="lateral-pie">
+          <div class="tarjeta-frescura">
+            <p class="frescura" id="frescura"></p>
+          </div>
+          <button class="boton-salir" id="salir" type="button"></button>
+        </div>
+      </aside>
+
+      <!-- ======================= ZONA PRINCIPAL ======================= -->
+      <div class="principal">
+        <!-- Cabecera con cielo estrellado, planeta violeta, video del rol y título del panel -->
+        <header class="cabecera-rol" id="cabecera-rol">
+          <div class="cielo" aria-hidden="true">
+            <canvas class="estrellas" id="estrellas-panel"></canvas>
+            <video id="video-rol" muted loop playsinline autoplay></video>
+            <canvas class="lienzo-planeta" id="planeta-panel"></canvas>
+          </div>
+
+          <div class="cabecera-rol-texto">
+            <p class="etiqueta-rol" id="etiqueta-rol"></p>
+            <h1 id="titulo-vista">Simulador de escenarios</h1>
+            <p class="saludo" id="saludo"></p>
+          </div>
+
+          <div class="cabecera-rol-acciones">
+            <button class="boton-icono" id="boton-menu" type="button" aria-label="Abrir menú"></button>
+            <a class="boton-icono campana" id="boton-alertas" href="/paneles/alertas.html" aria-label="Alertas"></a>
+            <button class="boton boton-oscuro boton-chico" id="exportar-excel" type="button">Excel</button>
+            <button class="boton boton-violeta boton-chico" id="exportar-pdf" type="button">PDF</button>
+            <button class="boton-icono boton-salir-cabecera" id="salir-cabecera" type="button" aria-label="Cerrar sesión" title="Cerrar sesión"></button>
+          </div>
+        </header>
+
+        <!-- Filtros (período, país, unidad, mineral): los dibuja marco-panel.js -->
+        <div class="barra-filtros" id="barra-filtros"></div>
+
+        <!-- =====================================================================
+             CONTENIDO DEL PANEL «Simulador de escenarios»
+             Cada elemento con id lo llena js/paneles/simulador.js con los datos.
+             La rejilla tiene 12 columnas: «ancho-6» ocupa la mitad, «ancho-12» todo.
+             ===================================================================== -->
+        <main class="contenido panel-simulador" id="contenido" tabindex="-1">
+          <div class="rejilla">
+            <!-- ===== Bloque: Supuestos del escenario ===== -->
+            <section class="bloque ancho-5 aparecer bloque-supuestos" id="bloque-supuestos">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Supuestos del escenario</h2>
+                  <p>Variaciones respecto de los últimos 12 meses reales</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <form class="formulario una-columna" id="formulario-escenario">
+                  <!-- Escenarios rápidos (los crea el JS) -->
+                  <div class="pestanas envueltas" id="escenarios-rapidos"></div>
+
+                  <!-- Deslizadores: de −30 % a +30 % -->
+                  <label class="campo">
+                    Precio de los metales
+                    <span class="deslizador">
+                      <input type="range" name="var_precio_pct" min="-30" max="30" step="1" value="0">
+                      <output>0 %</output>
+                    </span>
+                  </label>
+
+                  <label class="campo">
+                    Tipo de cambio (moneda local por USD)
+                    <span class="deslizador">
+                      <input type="range" name="var_tc_pct" min="-30" max="30" step="1" value="0">
+                      <output>0 %</output>
+                    </span>
+                  </label>
+
+                  <label class="campo">
+                    Producción
+                    <span class="deslizador">
+                      <input type="range" name="var_produccion_pct" min="-30" max="30" step="1" value="0">
+                      <output>0 %</output>
+                    </span>
+                  </label>
+
+                  <label class="campo">
+                    Costos operativos
+                    <span class="deslizador">
+                      <input type="range" name="var_costos_pct" min="-30" max="30" step="1" value="0">
+                      <output>0 %</output>
+                    </span>
+                  </label>
+
+                  <p class="ficha-modelo">Supuestos: 60 % de los costos varía con la producción; 65 % se paga en moneda local (si el tipo de cambio sube, su valor en USD baja); las regalías siguen a los ingresos.</p>
+
+                  <label class="campo">
+                    Nombre del escenario
+                    <input class="entrada" name="nombre" placeholder="Ej.: Presupuesto conservador 2027">
+                  </label>
+
+                  <div class="acciones">
+                    <button class="boton boton-linea boton-chico" type="button" id="boton-reiniciar">Reiniciar</button>
+                    <button class="boton boton-acento boton-chico" type="submit">Guardar escenario</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <!-- Columna derecha: resultados del escenario -->
+            <div class="ancho-7 columna-apilada">
+              <div class="rejilla">
+                <!-- Tarjeta: ingresos anuales del escenario -->
+                <article class="kpi ancho-6">
+                  <div class="kpi-titulo">
+                    <span>Ingresos anuales del escenario</span>
+                    <span class="etiqueta-proyeccion">Simulación</span>
+                  </div>
+                  <div class="cifra-grande" id="resultado-ingreso">—</div>
+                  <div class="kpi-pie">
+                    <span id="variacion-ingreso"></span>
+                  </div>
+                </article>
+
+                <!-- Tarjeta: EBITDA anual del escenario -->
+                <article class="kpi ancho-6">
+                  <div class="kpi-titulo">
+                    <span>EBITDA anual del escenario</span>
+                    <span class="etiqueta-proyeccion">Simulación</span>
+                  </div>
+                  <div class="cifra-grande" id="resultado-ebitda">—</div>
+                  <div class="kpi-pie">
+                    <span id="variacion-ebitda"></span>
+                  </div>
+                </article>
+              </div>
+
+              <!-- ===== Bloque: Base real vs. escenario ===== -->
+              <section class="bloque ancho-12 aparecer bloque-escenario" id="bloque-escenario">
+                <div class="bloque-cabeza">
+                  <div>
+                    <h2>Base real vs. escenario</h2>
+                    <p>Millones de USD en 12 meses</p>
+                  </div>
+                </div>
+
+                <div class="bloque-cuerpo">
+                  <div class="grafico" id="grafico-escenario"></div>
+                </div>
+              </section>
+            </div>
+
+            <!-- ===== Bloque: Escenarios guardados ===== -->
+            <section class="bloque ancho-12 aparecer bloque-guardados" id="bloque-guardados">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Escenarios guardados</h2>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div id="tabla-escenarios">
+                  <p class="vacio">Cargando…</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Aviso flotante (mensajes de «guardado», errores, etc.) -->
+    <div class="aviso-flotante" id="aviso-flotante" role="status" aria-live="polite"></div>
+
+    <script src="/librerias/echarts/echarts.min.js"></script>
+    <script src="/librerias/topojson/topojson-client.min.js"></script>
+    <script src="/js/comun/cielo.js"></script>
+    <script type="module" src="/js/paneles/simulador.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+/* =============================================================================
+   produccion.css — Estilos propios del panel «Producción vs. plan»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/produccion.html porque todas las reglas empiezan con
+   «.panel-produccion» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* El mapa de calor necesita alto suficiente para 4 unidades × 3 áreas. */
+.panel-produccion #grafico-calor { 
+   height: 300px; 
+}

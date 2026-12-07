@@ -1,0 +1,16 @@
+/* =============================================================================
+   marketing.css — Estilos propios del panel «Campañas y ferias»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/marketing.html porque todas las reglas empiezan con
+   «.panel-marketing» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* El gráfico de ROI lista hasta 10 campañas: necesita más alto. */
+.panel-marketing #grafico-roi { 
+   height: 340px; 
+}
+.panel-marketing #grafico-embudo { 
+   height: 340px; 
+}

@@ -1,0 +1,180 @@
+<!doctype html>
+<!--
+  =============================================================================
+  PANEL: NOVEDADES DE LAS UNIDADES
+  -----------------------------------------------------------------------------
+  Información que los gerentes de unidad comparten con la gerencia (riesgos, oportunidades, costos, seguridad). La gerencia la marca como leída.
+  Roles que lo ven: Gerente de Unidad · Gerente de Operaciones · Alta Gerencia
+
+  Archivos de este panel:
+    HTML (estructura) ... publico/paneles/novedades.html   ← este archivo
+    CSS  (estilos)    ... publico/css/paneles/novedades.css
+    JS   (datos)      ... publico/js/paneles/novedades.js
+  La «cáscara» común (barra superior, columna lateral, cabecera y filtros)
+  la hace funcionar publico/js/marco/marco-panel.js.
+  =============================================================================
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Novedades de las unidades · Titan BI</title>
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/marco/estructura.css">
+    <link rel="stylesheet" href="/css/marco/componentes.css">
+    <link rel="stylesheet" href="/css/marco/utilidades.css">
+    <link rel="stylesheet" href="/css/marco/impresion.css">
+    <link rel="stylesheet" href="/css/marco/adaptable.css">
+    <link rel="stylesheet" href="/css/paneles/novedades.css">
+  </head>
+
+  <body class="pagina-panel">
+    <!-- Pantalla de carga: se quita cuando el marco ya sabe quién es el usuario -->
+    <div class="carga-inicial" id="carga-inicial">
+      <img src="/medios/imagenes/titan-marca.svg" alt="">
+      <span>Cargando su tablero…</span>
+    </div>
+
+    <div class="aplicacion" id="aplicacion" hidden>
+      <!-- ======================= COLUMNA LATERAL: logo, usuario y menú ======================= -->
+      <aside class="lateral" id="lateral">
+        <a class="logo" href="/panel.html">
+          <img src="/medios/imagenes/titan-marca.svg" alt="">
+          <span class="logo-texto"><b>Titan BI</b><small>Global Mining</small></span>
+        </a>
+
+        <div class="ficha-usuario">
+          <span class="iniciales" id="iniciales"></span>
+          <div>
+            <b id="nombre-usuario"></b>
+            <small id="cargo-usuario"></small>
+          </div>
+        </div>
+
+        <p class="ambito" id="ambito-usuario"></p>
+
+        <!-- Menú: un enlace por cada panel del rol (lo arma marco-panel.js con js/comun/roles.js) -->
+        <nav class="menu" id="menu" aria-label="Paneles"></nav>
+
+        <div class="lateral-pie">
+          <div class="tarjeta-frescura">
+            <p class="frescura" id="frescura"></p>
+          </div>
+          <button class="boton-salir" id="salir" type="button"></button>
+        </div>
+      </aside>
+
+      <!-- ======================= ZONA PRINCIPAL ======================= -->
+      <div class="principal">
+        <!-- Cabecera con cielo estrellado, planeta violeta, video del rol y título del panel -->
+        <header class="cabecera-rol" id="cabecera-rol">
+          <div class="cielo" aria-hidden="true">
+            <canvas class="estrellas" id="estrellas-panel"></canvas>
+            <video id="video-rol" muted loop playsinline autoplay></video>
+            <canvas class="lienzo-planeta" id="planeta-panel"></canvas>
+          </div>
+
+          <div class="cabecera-rol-texto">
+            <p class="etiqueta-rol" id="etiqueta-rol"></p>
+            <h1 id="titulo-vista">Novedades de las unidades</h1>
+            <p class="saludo" id="saludo"></p>
+          </div>
+
+          <div class="cabecera-rol-acciones">
+            <button class="boton-icono" id="boton-menu" type="button" aria-label="Abrir menú"></button>
+            <a class="boton-icono campana" id="boton-alertas" href="/paneles/alertas.html" aria-label="Alertas"></a>
+            <button class="boton boton-oscuro boton-chico" id="exportar-excel" type="button">Excel</button>
+            <button class="boton boton-violeta boton-chico" id="exportar-pdf" type="button">PDF</button>
+            <button class="boton-icono boton-salir-cabecera" id="salir-cabecera" type="button" aria-label="Cerrar sesión" title="Cerrar sesión"></button>
+          </div>
+        </header>
+
+        <!-- Filtros (período, país, unidad, mineral): los dibuja marco-panel.js -->
+        <div class="barra-filtros" id="barra-filtros"></div>
+
+        <!-- =====================================================================
+             CONTENIDO DEL PANEL «Novedades de las unidades»
+             Cada elemento con id lo llena js/paneles/novedades.js con los datos.
+             La rejilla tiene 12 columnas: «ancho-6» ocupa la mitad, «ancho-12» todo.
+             ===================================================================== -->
+        <main class="contenido panel-novedades" id="contenido" tabindex="-1">
+          <div class="rejilla">
+            <!-- ===== Bloque: Compartir una novedad con la gerencia ===== -->
+            <section hidden class="bloque ancho-5 aparecer bloque-publicar" id="bloque-publicar">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Compartir una novedad con la gerencia</h2>
+                  <p>Aparece al instante en el tablero de la Alta Gerencia y de Operaciones</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <form class="formulario" id="formulario-nota">
+                  <label class="campo">
+                    Categoría
+                    <select class="entrada" name="categoria"></select>
+                  </label>
+
+                  <label class="campo">
+                    Impacto
+                    <select class="entrada" name="impacto">
+                      <option value="BAJO">Bajo</option>
+                      <option value="MEDIO" selected>Medio</option>
+                      <option value="ALTO">Alto</option>
+                    </select>
+                  </label>
+
+                  <label class="campo completo">
+                    Título
+                    <input class="entrada" name="titulo" maxlength="120" required placeholder="Ej.: Parada programada de la chancadora primaria">
+                  </label>
+
+                  <label class="campo completo">
+                    Detalle y decisión que se solicita
+                    <textarea class="entrada" name="mensaje" rows="5" required></textarea>
+                  </label>
+
+                  <label class="campo">
+                    Impacto económico estimado (USD, opcional)
+                    <input class="entrada" type="number" name="impacto_usd" min="0" step="1000">
+                  </label>
+
+                  <div class="acciones">
+                    <button class="boton boton-acento" type="submit">Publicar novedad</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: Novedades compartidas por las unidades ===== -->
+            <section class="bloque ancho-7 aparecer bloque-lista" id="bloque-lista">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2 id="titulo-lista">Novedades compartidas por las unidades</h2>
+                  <p><span id="resumen-lista"></span></p>
+                </div>
+                <div class="bloque-acciones">
+                  <div class="pestanas envueltas" id="pestanas-categoria"></div>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div id="lista-novedades"></div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Aviso flotante (mensajes de «guardado», errores, etc.) -->
+    <div class="aviso-flotante" id="aviso-flotante" role="status" aria-live="polite"></div>
+
+    <script src="/librerias/echarts/echarts.min.js"></script>
+    <script src="/librerias/topojson/topojson-client.min.js"></script>
+    <script src="/js/comun/cielo.js"></script>
+    <script type="module" src="/js/paneles/novedades.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+/* =============================================================================
+   anomalias.css — Estilos propios del panel «Anomalías (IA)»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/anomalias.html porque todas las reglas empiezan con
+   «.panel-anomalias» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* La serie diaria es larga: se le da más alto y una barra de zoom abajo. */
+.panel-anomalias #grafico-serie { 
+   height: 420px; 
+}

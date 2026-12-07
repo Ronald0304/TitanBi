@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Acceso gerencial · Titan BI</title>
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/paginas/acceso.css">
+  </head>
+
+  <body class="pagina-acceso">
+    <div class="cielo" aria-hidden="true">
+      <canvas class="estrellas" id="estrellas"></canvas>
+      <div class="acceso-rim">
+        <canvas class="rim-lienzo" id="rim"></canvas>
+        <video class="rim-video" id="rim-video" data-src="medios/zapline/planeta-violeta.mp4" muted loop playsinline preload="none"></video>
+      </div>
+    </div>
+
+    <header class="acceso-nav">
+      <a class="logo" href="index.html" aria-label="Titan BI, volver al inicio">
+        <img src="medios/imagenes/titan-marca.svg" alt="">
+        <span class="logo-texto"><b>Titan BI</b><small>Global Mining</small></span>
+      </a>
+      <a class="boton boton-oscuro boton-chico" href="index.html">Volver al sitio</a>
+    </header>
+
+    <main class="acceso">
+      <div class="acceso-titulo">
+        <h1>Acceso gerencial</h1>
+        <p>Cada gerente entra a su propio tablero, limitado a sus países y unidades.</p>
+      </div>
+
+      <div class="acceso-grilla">
+        <section class="tarjeta-acceso" aria-label="Iniciar sesión">
+          <!-- Paso 1: correo y contraseña -->
+          <form class="acceso-formulario" id="paso-credenciales" novalidate>
+            <ol class="pasos" aria-label="Pasos">
+              <li class="activo">Credenciales</li>
+              <li>Verificación</li>
+            </ol>
+
+            <label class="campo">
+              Correo corporativo
+              <input class="entrada" type="email" name="correo" autocomplete="username" required placeholder="nombre@titanglobal.example">
+            </label>
+
+            <label class="campo">
+              Contraseña
+              <span class="con-boton">
+                <input class="entrada" type="password" name="clave" autocomplete="current-password" required>
+                <button type="button" class="ver-clave" aria-label="Mostrar contraseña">Ver</button>
+              </span>
+            </label>
+
+            <p class="error" role="alert" hidden></p>
+            <button class="boton boton-violeta ancho" type="submit">Continuar</button>
+          </form>
+
+          <!-- Paso 2: doble factor (RF07) -->
+          <form class="acceso-formulario" id="paso-codigo" hidden novalidate>
+            <ol class="pasos" aria-label="Pasos">
+              <li class="hecho">Credenciales</li>
+              <li class="activo">Verificación</li>
+            </ol>
+
+            <p class="ayuda">Enviamos un código de 6 dígitos a su correo.</p>
+            <p class="demo">Modo demostración · su código es <b id="codigo-demo">······</b></p>
+
+            <div class="codigo" role="group" aria-label="Código de verificación">
+              <input inputmode="numeric" maxlength="1" aria-label="Dígito 1">
+              <input inputmode="numeric" maxlength="1" aria-label="Dígito 2">
+              <input inputmode="numeric" maxlength="1" aria-label="Dígito 3">
+              <input inputmode="numeric" maxlength="1" aria-label="Dígito 4">
+              <input inputmode="numeric" maxlength="1" aria-label="Dígito 5">
+              <input inputmode="numeric" maxlength="1" aria-label="Dígito 6">
+            </div>
+
+            <p class="error" role="alert" hidden></p>
+            <button class="boton boton-violeta ancho" type="submit">Ingresar al tablero</button>
+            <button class="boton boton-oscuro ancho" type="button" id="usar-demo">Usar el código de demostración</button>
+            <button class="enlace" type="button" id="volver-credenciales">Cambiar de usuario</button>
+          </form>
+        </section>
+
+        <!-- Usuarios de prueba -->
+        <section class="tarjeta-acceso usuarios-prueba" aria-labelledby="t-usuarios">
+          <div class="usuarios-cabeza">
+            <h2 id="t-usuarios">Usuarios de prueba</h2>
+            <span>Contraseña para todos: <code>Titan2026</code></span>
+          </div>
+          <ul id="lista-usuarios"></ul>
+        </section>
+      </div>
+    </main>
+
+    <script src="js/comun/cielo.js"></script>
+    <script>
+      TitanCielo.estrellas(document.getElementById('estrellas'), { semilla: 19 });
+      TitanCielo.planeta(document.getElementById('rim'), { base: 0.30, radio: 0.58 });
+      TitanCielo.video(document.getElementById('rim-video'));
+    </script>
+    <script type="module" src="js/paginas/acceso.js"></script>
+  </body>
+</html>

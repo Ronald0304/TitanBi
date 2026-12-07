@@ -1,0 +1,13 @@
+/* =============================================================================
+   mercados.css — Estilos propios del panel «Mercados»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/mercados.html porque todas las reglas empiezan con
+   «.panel-mercados» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* Versión 5: la tarjeta de precio elegida se resalta (la vitrina 3D muestra ese mineral). */
+.panel-mercados .kpi-boton { 
+   cursor: pointer;
+}

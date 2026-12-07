@@ -1,0 +1,24 @@
+/* =============================================================================
+   ejecutivo.css — Estilos propios del panel «Tablero ejecutivo»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/ejecutivo.html porque todas las reglas empiezan con
+   «.panel-ejecutivo» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* El mapa necesita más alto que los demás gráficos para que se lean las burbujas. */
+.panel-ejecutivo #grafico-presencia {
+  height: 400px;
+}
+
+/* Fila de semáforos debajo del gráfico «Producción por país vs. plan». */
+.panel-ejecutivo #semaforos-paises {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+/* En la columna derecha los bloques de alertas y novedades no llevan ancho propio. */
+.panel-ejecutivo .columna-apilada > .bloque {
+  grid-column: auto;
+}

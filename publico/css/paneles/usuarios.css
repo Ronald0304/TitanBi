@@ -1,0 +1,16 @@
+/* =============================================================================
+   usuarios.css — Estilos propios del panel «Usuarios y permisos»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/usuarios.html porque todas las reglas empiezan con
+   «.panel-usuarios» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* Casillas de países dentro del diálogo de usuario. */
+.dialogo .casillas { 
+   display: flex; 
+   flex-wrap: wrap; 
+   gap: 10px 18px; 
+   margin-top: 6px; 
+}

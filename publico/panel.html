@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+  =============================================================================
+  panel.html — PUERTA DE ENTRADA A LOS PANELES
+  -----------------------------------------------------------------------------
+  Después de iniciar sesión, acceso.html envía al usuario aquí. Esta página
+  pregunta al servidor quién es y lo lleva al PRIMER panel de su rol
+  (la lista de paneles de cada rol está en js/comun/roles.js).
+  Cada panel es una página propia en /paneles/<nombre>.html.
+  =============================================================================
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Titan BI</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/marco/estructura.css">
+  </head>
+
+  <body class="pagina-panel">
+    <div class="carga-inicial">
+      <img src="/medios/imagenes/titan-marca.svg" alt="">
+      <span>Abriendo su tablero…</span>
+    </div>
+
+    <script type="module">
+      import { api } from '/js/comun/api.js';
+      import { ROLES } from '/js/comun/roles.js';
+
+      // Si no hay sesión, api.js lleva a /acceso.html automáticamente.
+      const { usuario } = await api.obtener('/api/autenticacion/yo');
+      const primerPanel = ROLES[usuario.tipo].menu[0].id;
+      location.replace(`/paneles/${primerPanel}.html`);
+    </script>
+  </body>
+</html>

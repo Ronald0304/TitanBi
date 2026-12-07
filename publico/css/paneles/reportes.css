@@ -1,0 +1,15 @@
+/* =============================================================================
+   reportes.css — Estilos propios del panel «Reportes»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/reportes.html porque todas las reglas empiezan con
+   «.panel-reportes» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* Pestañas de módulos y botones de exportación en la cabecera del reporte. */
+.panel-reportes .bloque-acciones { 
+   flex-wrap: wrap; 
+   justify-content: flex-end; 
+   gap: 8px; 
+}

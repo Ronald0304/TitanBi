@@ -1,0 +1,89 @@
+/* =============================================================================
+   registro.css — Estilos propios del panel «Registrar producción»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/registro.html porque todas las reglas empiezan con
+   «.panel-registro» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* Caja que muestra el cálculo del contenido fino mientras se escribe. */
+.panel-registro .resultado-calculo {
+  font-size: 14px;
+}
+
+/* -------------------------------------------------------------------------
+   Diseño adaptable del registro diario.
+   Evita que los campos del formulario se desborden sobre la tabla lateral.
+   ------------------------------------------------------------------------- */
+.panel-registro,
+.panel-registro .rejilla,
+.panel-registro .bloque-formulario,
+.panel-registro .bloque-registros,
+.panel-registro .bloque-cuerpo {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.panel-registro .rejilla {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.panel-registro .formulario {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.panel-registro .formulario .campo {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.panel-registro .formulario .entrada {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.panel-registro .resultado-calculo,
+.panel-registro .acciones {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.panel-registro .acciones .boton {
+  max-width: 100%;
+  white-space: normal;
+}
+
+#tabla-registros {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+@media (max-width: 1200px) {
+  .panel-registro .bloque-formulario,
+  .panel-registro .bloque-registros {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .panel-registro .formulario {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel-registro .formulario .campo,
+  .panel-registro .formulario .completo,
+  .panel-registro .formulario .acciones {
+    grid-column: 1 / -1;
+  }
+
+  .panel-registro .acciones .boton {
+    width: 100%;
+  }
+}

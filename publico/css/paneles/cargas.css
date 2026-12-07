@@ -1,0 +1,17 @@
+/* =============================================================================
+   cargas.css — Estilos propios del panel «Actualización de datos»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/cargas.html porque todas las reglas empiezan con
+   «.panel-cargas» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* La fecha de la última ejecución es texto largo: se muestra más chica. */
+.panel-cargas .kpi-valor.chico { 
+   font-size: 20px; 
+}
+/* Cada fuente del resultado: nombre a la izquierda, estado a la derecha. */
+.panel-cargas .item.item-simple { 
+   grid-template-columns: 1fr auto; 
+}

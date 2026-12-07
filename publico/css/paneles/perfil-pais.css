@@ -1,0 +1,33 @@
+/* =============================================================================
+   perfil-pais.css — Estilos propios del panel «Perfil por país»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/perfil-pais.html porque todas las reglas empiezan con
+   «.panel-perfil-pais» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* Encabezado del país: el video queda detrás del texto, muy atenuado. */
+.panel-perfil-pais .encabezado-detalle.con-video {
+  position: relative;
+  overflow: hidden;
+  min-height: 150px;
+}
+
+.panel-perfil-pais .video-fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .28;
+}
+
+.panel-perfil-pais .sobre-video {
+  position: relative;
+}
+
+/* Las etiquetas de la dona de destinos son nombres largos de países. */
+.panel-perfil-pais #grafico-destinos {
+  min-height: 300px;
+}

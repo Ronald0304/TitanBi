@@ -1,0 +1,14 @@
+/* =============================================================================
+   ventas.css — Estilos propios del panel «Ventas»
+   -----------------------------------------------------------------------------
+   Se aplican SOLO a paneles/ventas.html porque todas las reglas empiezan con
+   «.panel-ventas» (la clase del <main> de ese panel).
+   Los estilos comunes (tarjetas KPI, bloques, tablas, botones) están en
+   css/marco/componentes.css; los colores generales en css/base.css.
+   ============================================================================= */
+
+/* Las pestañas de minerales del gráfico de precios pueden ser varias. */
+.panel-ventas #pestanas-precio { 
+   flex-wrap: wrap; 
+   justify-content: flex-end; 
+}

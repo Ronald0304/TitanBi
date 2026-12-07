@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Titan BI">
+  <!-- Marca Titan BI v2: la «T» de Titan; el travesaño es un lingote y el fuste,
+       una veta en forma de rayo (los datos que bajan de la mina al tablero). -->
+  <defs>
+    <linearGradient id="v" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E7C6FF"/><stop offset=".45" stop-color="#A020FF"/><stop offset="1" stop-color="#6A12E0"/>
+    </linearGradient>
+  </defs>
+  <polygon points="6,8 58,8 52,19 12,19" fill="url(#v)"/>
+  <polygon points="36,22 22,40 31,40 26,58 44,34 34,34 39,22" fill="url(#v)"/>
+</svg>

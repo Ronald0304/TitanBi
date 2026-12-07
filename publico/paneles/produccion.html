@@ -1,0 +1,268 @@
+<!doctype html>
+<!--
+  =============================================================================
+  PANEL: PRODUCCIÓN VS. PLAN
+  -----------------------------------------------------------------------------
+  Nivel de producción frente al plan: KPIs, real vs. plan por país, cumplimiento por área, tendencia con proyección de la IA, producción por mineral y leyes.
+  Roles que lo ven: Gerente de Operaciones
+
+  Archivos de este panel:
+    HTML (estructura) ... publico/paneles/produccion.html   ← este archivo
+    CSS  (estilos)    ... publico/css/paneles/produccion.css
+    JS   (datos)      ... publico/js/paneles/produccion.js
+  La «cáscara» común (barra superior, columna lateral, cabecera y filtros)
+  la hace funcionar publico/js/marco/marco-panel.js.
+  =============================================================================
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Producción vs. plan · Titan BI</title>
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/marco/estructura.css">
+    <link rel="stylesheet" href="/css/marco/componentes.css">
+    <link rel="stylesheet" href="/css/marco/utilidades.css">
+    <link rel="stylesheet" href="/css/marco/impresion.css">
+    <link rel="stylesheet" href="/css/marco/adaptable.css">
+    <link rel="stylesheet" href="/css/paneles/produccion.css">
+  </head>
+
+  <body class="pagina-panel">
+    <!-- Pantalla de carga: se quita cuando el marco ya sabe quién es el usuario -->
+    <div class="carga-inicial" id="carga-inicial">
+      <img src="/medios/imagenes/titan-marca.svg" alt="">
+      <span>Cargando su tablero…</span>
+    </div>
+
+    <div class="aplicacion" id="aplicacion" hidden>
+      <!-- ======================= COLUMNA LATERAL: logo, usuario y menú ======================= -->
+      <aside class="lateral" id="lateral">
+        <a class="logo" href="/panel.html">
+          <img src="/medios/imagenes/titan-marca.svg" alt="">
+          <span class="logo-texto"><b>Titan BI</b><small>Global Mining</small></span>
+        </a>
+
+        <div class="ficha-usuario">
+          <span class="iniciales" id="iniciales"></span>
+          <div>
+            <b id="nombre-usuario"></b>
+            <small id="cargo-usuario"></small>
+          </div>
+        </div>
+
+        <p class="ambito" id="ambito-usuario"></p>
+
+        <!-- Menú: un enlace por cada panel del rol (lo arma marco-panel.js con js/comun/roles.js) -->
+        <nav class="menu" id="menu" aria-label="Paneles"></nav>
+
+        <div class="lateral-pie">
+          <div class="tarjeta-frescura">
+            <p class="frescura" id="frescura"></p>
+          </div>
+          <button class="boton-salir" id="salir" type="button"></button>
+        </div>
+      </aside>
+
+      <!-- ======================= ZONA PRINCIPAL ======================= -->
+      <div class="principal">
+        <!-- Cabecera con cielo estrellado, planeta violeta, video del rol y título del panel -->
+        <header class="cabecera-rol" id="cabecera-rol">
+          <div class="cielo" aria-hidden="true">
+            <canvas class="estrellas" id="estrellas-panel"></canvas>
+            <video id="video-rol" muted loop playsinline autoplay></video>
+            <canvas class="lienzo-planeta" id="planeta-panel"></canvas>
+          </div>
+
+          <div class="cabecera-rol-texto">
+            <p class="etiqueta-rol" id="etiqueta-rol"></p>
+            <h1 id="titulo-vista">Producción vs. plan</h1>
+            <p class="saludo" id="saludo"></p>
+          </div>
+
+          <div class="cabecera-rol-acciones">
+            <button class="boton-icono" id="boton-menu" type="button" aria-label="Abrir menú"></button>
+            <a class="boton-icono campana" id="boton-alertas" href="/paneles/alertas.html" aria-label="Alertas"></a>
+            <button class="boton boton-oscuro boton-chico" id="exportar-excel" type="button">Excel</button>
+            <button class="boton boton-violeta boton-chico" id="exportar-pdf" type="button">PDF</button>
+            <button class="boton-icono boton-salir-cabecera" id="salir-cabecera" type="button" aria-label="Cerrar sesión" title="Cerrar sesión"></button>
+          </div>
+        </header>
+
+        <!-- Filtros (período, país, unidad, mineral): los dibuja marco-panel.js -->
+        <div class="barra-filtros" id="barra-filtros"></div>
+
+        <!-- =====================================================================
+             CONTENIDO DEL PANEL «Producción vs. plan»
+             Cada elemento con id lo llena js/paneles/produccion.js con los datos.
+             La rejilla tiene 12 columnas: «ancho-6» ocupa la mitad, «ancho-12» todo.
+             ===================================================================== -->
+        <main class="contenido panel-produccion" id="contenido" tabindex="-1">
+          <div class="rejilla">
+            <!-- Tarjeta KPI: Contenido fino del mes -->
+            <article class="kpi ancho-3 aparecer" id="kpi-fino">
+              <div class="kpi-titulo">
+                <span>Contenido fino del mes</span>
+                <span data-kpi="semaforo"></span>
+              </div>
+              <div class="kpi-valor">
+                <span data-kpi="valor">—</span>
+                <small data-kpi="unidad"></small>
+              </div>
+              <div class="kpi-barra">
+                <span data-kpi="barra"></span>
+              </div>
+              <div class="kpi-pie">
+                <span data-kpi="detalle"></span>
+                <span data-kpi="extra"></span>
+              </div>
+            </article>
+
+            <!-- Tarjeta KPI: Cumplimiento del plan -->
+            <article class="kpi ancho-3 aparecer" id="kpi-cumplimiento">
+              <div class="kpi-titulo">
+                <span>Cumplimiento del plan</span>
+                <span data-kpi="semaforo"></span>
+              </div>
+              <div class="kpi-valor">
+                <span data-kpi="valor">—</span>
+                <small data-kpi="unidad"></small>
+              </div>
+              <div class="kpi-barra">
+                <span data-kpi="barra"></span>
+              </div>
+              <div class="kpi-pie">
+                <span data-kpi="detalle"></span>
+                <span data-kpi="extra"></span>
+              </div>
+            </article>
+
+            <!-- Tarjeta KPI: Recuperación metalúrgica -->
+            <article class="kpi ancho-3 aparecer" id="kpi-recuperacion">
+              <div class="kpi-titulo">
+                <span>Recuperación metalúrgica</span>
+                <span data-kpi="semaforo"></span>
+              </div>
+              <div class="kpi-valor">
+                <span data-kpi="valor">—</span>
+                <small data-kpi="unidad"></small>
+              </div>
+              <div class="kpi-barra">
+                <span data-kpi="barra"></span>
+              </div>
+              <div class="kpi-pie">
+                <span data-kpi="detalle"></span>
+                <span data-kpi="extra"></span>
+              </div>
+            </article>
+
+            <!-- Tarjeta KPI: Productividad -->
+            <article class="kpi ancho-3 aparecer" id="kpi-productividad">
+              <div class="kpi-titulo">
+                <span>Productividad</span>
+                <span data-kpi="semaforo"></span>
+              </div>
+              <div class="kpi-valor">
+                <span data-kpi="valor">—</span>
+                <small data-kpi="unidad"></small>
+              </div>
+              <div class="kpi-barra">
+                <span data-kpi="barra"></span>
+              </div>
+              <div class="kpi-pie">
+                <span data-kpi="detalle"></span>
+                <span data-kpi="extra"></span>
+              </div>
+            </article>
+
+            <!-- ===== Bloque: Producción real vs. plan por país ===== -->
+            <section class="bloque ancho-5 aparecer bloque-paises" id="bloque-paises">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Producción real vs. plan por país</h2>
+                  <p>Contenido fino, <span id="texto-mes">—</span> (kt)</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico" id="grafico-paises"></div>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: Cumplimiento del plan por área operativa ===== -->
+            <section class="bloque ancho-7 aparecer bloque-calor" id="bloque-calor">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Cumplimiento del plan por área operativa</h2>
+                  <p>Mina: t extraídas · Planta: contenido fino · Laboratorio: % de muestras a tiempo (RN14)</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico" id="grafico-calor"></div>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: Contenido fino mensual y proyección ===== -->
+            <section class="bloque ancho-7 aparecer bloque-tendencia" id="bloque-tendencia">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Contenido fino mensual y proyección</h2>
+                  <p>Alcance del pronóstico: <span id="texto-alcance">—</span> · las proyecciones no se mezclan con lo real (RN17)</p>
+                </div>
+                <div class="bloque-acciones">
+                  <span class="etiqueta-proyeccion" id="etiqueta-proyeccion" hidden>Proyección</span>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico" id="grafico-tendencia"></div>
+                <p class="ficha-modelo" id="ficha-modelo"></p>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: Producción por mineral ===== -->
+            <section class="bloque ancho-5 aparecer bloque-minerales" id="bloque-minerales">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Producción por mineral</h2>
+                  <p>Real contra plan del mes (t de contenido fino)</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div class="grafico" id="grafico-minerales"></div>
+              </div>
+            </section>
+
+            <!-- ===== Bloque: Leyes y recuperación por unidad ===== -->
+            <section class="bloque ancho-12 aparecer bloque-leyes" id="bloque-leyes">
+              <div class="bloque-cabeza">
+                <div>
+                  <h2>Leyes y recuperación por unidad</h2>
+                  <p>Planta concentradora, promedios ponderados del mes</p>
+                </div>
+              </div>
+
+              <div class="bloque-cuerpo">
+                <div id="tabla-leyes">
+                  <p class="vacio">Cargando…</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Aviso flotante (mensajes de «guardado», errores, etc.) -->
+    <div class="aviso-flotante" id="aviso-flotante" role="status" aria-live="polite"></div>
+
+    <script src="/librerias/echarts/echarts.min.js"></script>
+    <script src="/librerias/topojson/topojson-client.min.js"></script>
+    <script src="/js/comun/cielo.js"></script>
+    <script type="module" src="/js/paneles/produccion.js"></script>
+  </body>
+</html>

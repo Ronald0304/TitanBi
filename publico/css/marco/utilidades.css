@@ -1,0 +1,66 @@
+/* =============================================================================
+   utilidades.css — Clases pequeñas reutilizables (en lugar de escribir estilos
+   dentro del JavaScript o con style="…" en el HTML).
+   ============================================================================= */
+
+/* Columnas y filas */
+.columna-apilada {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.columna-apilada.compacta {
+  gap: 14px;
+}
+
+.columna-derecha {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.fila-envuelta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.fila-extremos {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.separado-arriba {
+  margin-top: 16px;
+}
+
+/* Texto */
+.texto-tenue {
+  color: var(--texto-tenue);
+}
+
+/* Variantes de componentes */
+.kpi-valor.chico {
+  font-size: 20px;
+}
+
+.kpi-valor.mediano {
+  font-size: 22px;
+}
+
+.item.item-simple {
+  grid-template-columns: 1fr auto;
+}
+
+.formulario.una-columna {
+  grid-template-columns: 1fr;
+}
+
+.pestanas.envueltas {
+  flex-wrap: wrap;
+}
